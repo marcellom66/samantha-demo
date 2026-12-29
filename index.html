@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex"><title>Samantha • Dimostrazione</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#143633;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:28px auto}header,.row,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{margin-bottom:26px}header b{font-size:23px;letter-spacing:-.7px}
+.logo{background:#0d4943;color:#bdea9b;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:42px;width:42px;border-radius:13px}
+.logo i{background:currentColor;width:3px;height:12px;border-radius:5px}.logo i:nth-child(2){height:25px}.logo i:nth-child(3){height:18px}
+section{padding:26px;border-radius:22px;border:1px solid #dfe5dc;background:white}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-1px}h2{font-size:21px}
+.hero{background:#103e39;color:white;margin-bottom:18px;padding:30px}.hero p{color:#c3d6cf}.hero select{min-width:175px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stack{display:grid;gap:18px;align-content:start}
+small,p{font-size:14px;color:#516c68}label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+input,button,select{font:inherit;border:1px solid #c9d6ce;padding:11px 15px;border-radius:12px;background:white;color:#163c39}
+input{display:block;width:100%;margin-top:5px;font-weight:400}button{font-weight:600;cursor:pointer}
+button:disabled,select:disabled{opacity:.42;cursor:default}button:enabled:hover{box-shadow:0 2px 6px #0002}
+.on{background:#bbec99;border-color:#bbec99;color:#13392c}.dark{background:#10564c;color:white;border-color:#10564c}
+.off{color:#982f30;background:#fff3ec;border-color:#f6ddd5}.pill{border-radius:20px;padding:6px 12px;font-size:13px;background:#eef3eb;color:#375851;font-weight:600}
+.ok{background:#cef4b6;color:#184731}.pill.off{color:#982f30;background:#fff3ec}#msg{min-height:32px;margin:12px 4px;color:#75371e}hr{border:none;border-top:1px solid #e1e9e2;margin:20px 0}
+.pratica{display:block;margin-top:10px;white-space:normal}article button{padding:7px 12px;font-size:13px;margin:8px 8px 0 0}#agenda article,#numeri article,#bloccati article,#revisione article,#elenco article{border-top:1px solid #e1e9e2;padding:12px 0;white-space:pre-line;font-size:14px;overflow-wrap:anywhere}#agenda .pill,#elenco .pill,#revisione .pill{margin:0 6px 6px 0;display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #d5ded3;margin-bottom:22px}nav button{border:none;background:none;border-radius:0;padding:10px 14px;color:#516c68;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-current]{color:#103e39;border-color:#10564c}nav button:enabled:hover{box-shadow:none;color:#103e39}nav .n{background:#fff3ec;color:#982f30;border-radius:10px;padding:1px 7px;font-size:12px;margin-left:6px}nav .n:empty{display:none}
+.vista[hidden]{display:none}.numeri4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.dato{background:white;border:1px solid #dfe5dc;border-radius:14px;padding:14px 18px;text-align:left}
+.dato b{display:block;font-size:28px;line-height:1.2;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.dato span{font-size:13px;color:#516c68;font-weight:400}
+.bar h2{margin:0}#registro .bar{margin-bottom:16px}.filtri{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.filtri>*{width:auto;margin:0;padding:9px 12px;font-size:14px;border-radius:10px;font-weight:400}.filtri input{flex:1 1 220px}
+#elenco table{width:100%;border-collapse:collapse;font-size:14px}#elenco th{text-align:left;font-size:12px;color:#516c68;font-weight:600;padding:8px 10px;border-bottom:1px solid #d5ded3;white-space:nowrap}
+#elenco td{padding:11px 10px;border-bottom:1px solid #edf1ea;vertical-align:top}#elenco tr.voce{cursor:pointer}#elenco tr.voce:hover,#elenco tr.aperta{background:#f7f9f4}#elenco td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+#elenco input{width:18px;height:18px;margin:2px 0;accent-color:#10564c}#scelte{background:#eef3eb;border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:14px}#scelte[hidden]{display:none}#scelte button{padding:7px 12px;font-size:13px}#elenco td.motivo{max-width:330px;overflow-wrap:anywhere}#elenco td small{display:block;font-size:12.5px}#elenco .apri{border:none;background:none;padding:0;font-weight:600;font-size:14px;text-align:left}#elenco .pill{white-space:nowrap;padding:3px 10px;font-size:12px}
+.pill.fare{background:#fdf0cf;color:#6e4a00}#elenco td.dettaglio{background:#f7f9f4;padding:4px 18px 18px;cursor:default}.scheda{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 24px;margin:10px 0 6px}.scheda dt{font-size:12px;color:#516c68}
+.scheda dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.scheda .larga{grid-column:1/-1}.scheda a{color:#10564c;font-weight:600}.dettaglio button{padding:7px 12px;font-size:13px;margin:8px 8px 0 0}.vuoto{padding:26px 0;text-align:center}
+:focus-visible{outline:2px solid #10564c;outline-offset:2px}
+#fascia{background:#fdf0cf;color:#6e4a00;text-align:center;padding:9px 14px;font-weight:600;font-size:14px}
+#fumetto{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:92%;background:#103e39;color:white;padding:12px 20px;border-radius:14px;font-size:14px;box-shadow:0 6px 24px #0004}#fumetto:empty{display:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}section,.hero{padding:18px}main{margin:20px auto}.numeri4{grid-template-columns:1fr 1fr}
+#elenco thead{display:none}#elenco table,#elenco tbody,#elenco tr,#elenco td{display:block}#elenco td{border:none;padding:2px 0}#elenco td:empty{display:none}#elenco tr.voce{display:grid;grid-template-columns:26px 1fr auto;gap:2px 10px;border-bottom:1px solid #e1e9e2;padding:12px 4px}#elenco tr.voce td:nth-child(n+2){grid-column:2}#elenco tr.voce td:nth-child(2) small{display:inline;margin-left:8px}#elenco tr.voce td:nth-child(7){grid-area:1/3;text-align:right}#elenco tr.voce td:nth-child(6){grid-area:2/3;text-align:right}#elenco tr.voce td.motivo{grid-column:2/-1}#elenco td.motivo{max-width:none}#elenco td.dettaglio{padding:4px 10px 14px}nav button{padding:10px 9px;font-size:14px}}
+.rgiorno{margin:14px 0}.rgiorno input{width:auto;margin:0}#rServizi>div{border-top:1px solid #d5ded3;padding:18px 0 4px}#rServizi h3{margin:0;font-size:17px}.barra{height:8px;border-radius:6px;background:#e6ece2;overflow:hidden;margin:10px 0}.barra i{display:block;height:100%;background:#10564c}.barra i.piena{background:#982f30}
+.tavolo small{display:block;margin-top:3px}.tavolo{display:grid;grid-template-columns:62px 1fr auto;gap:4px 14px;padding:12px 0;border-top:1px solid #edf1ea;font-size:14px;align-items:start}.tavolo>b{font-size:17px;font-variant-numeric:tabular-nums}.tavolo .via{text-decoration:line-through;color:#516c68}.tavolo button,#rMenu button{padding:7px 12px;font-size:13px}.tavolo .row{gap:6px}
+.allergia{color:#982f30;font-weight:600;display:block}.due{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#rCoperti label{margin:0}fieldset{border:1px solid #d5ded3;border-radius:12px;margin:12px 0;padding:8px 14px}legend{font-size:14px;font-weight:600}.spunte{display:flex;flex-wrap:wrap;gap:4px 18px}.spunte label{font-weight:400;margin:4px 0;display:flex;align-items:center;gap:7px}.spunte input{width:auto;margin:0;display:inline-block}
+.piatto{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid #edf1ea;padding:10px 0;font-size:14px}.piatto small{display:block}#rMenu h3{font-size:15px;margin:18px 0 6px;text-transform:capitalize}#rPiatto{border:1px solid #d5ded3;border-radius:14px;padding:6px 18px 18px;margin-bottom:12px}
+@media(max-width:700px){.tavolo{grid-template-columns:54px 1fr}.tavolo>.row{grid-column:1/-1}}
+</style>
+<div id="fascia">Dimostrazione, dati inventati</div><div id="fumetto" role="status"></div>
+<main>
+<header><div class="row"><span class="logo"><i></i><i></i><i></i><i></i></span><b>Samantha</b></div><small id="riassunto" role="status">Connessione…</small></header>
+<nav aria-label="Sezioni"><button data-v="chiamate">Chiamate</button><button data-v="agenda">Agenda</button><button data-v="ristorante" id="navRistorante" hidden>Ristorante</button><button data-v="rivedere">Da rivedere<span class="n" id="quantiRivedere"></span></button><button data-v="numeri">Numeri</button><button data-v="centralino">Centralino</button></nav>
+<div class="vista" id="v-centralino" hidden>
+<section class="hero"><div class="bar"><h1>Assistente telefonica</h1><span class="pill" id="fase">Connessione…</span></div>
+<p id="info">Scegli l’azienda e avvia l’assistente. La linea rimane scollegata finché non la colleghi.</p>
+<label for="ditta">Ditta che risponde</label><div class="row"><select id="ditta" aria-label="Azienda"></select><button class="on" id="avvia" disabled>Avvia assistente</button>
+<button id="ferma" disabled>Ferma assistente</button></div></section>
+<div class="grid">
+<section>
+<div class="bar"><h2>Linea VoIP</h2><span id="sip" class="pill">—</span></div>
+<p>Chiamate in ingresso al numero dedicato. Una conversazione alla volta su tutte e due le linee, fino a 5 minuti. Chi chiama nel frattempo sente occupato.</p>
+<div class="row"><button id="collega" class="dark" disabled>Collega</button><button id="scollega" class="off" disabled>Scollega</button></div>
+<hr><div class="bar"><h2>Linea FRITZ!Box</h2><span id="fritz" class="pill">—</span></div>
+<p id="infoFritz">Un secondo numero, con la sua ditta. Si collega e si scollega insieme alla linea VoIP.</p>
+</section>
+<div class="stack">
+<section><h2>Stato del dispositivo</h2><p id="msg" role="status">Attendo…</p>
+<small>Per ricevere telefonate lascia aperto il programma sul mini PC. La chiusura di questa pagina non spegne l’assistente.</small></section>
+</div></div>
+</div>
+<div class="vista" id="v-chiamate">
+<div class="numeri4"><div class="dato"><b id="dOggi">–</b><span>Chiamate oggi</span></div><button class="dato" id="dRichiamare"><b>–</b><span>Da richiamare</span></button><div class="dato"><b id="dSette">–</b><span>Ultimi 7 giorni</span></div><div class="dato"><b id="dDurata">–</b><span>Durata media, 7 giorni</span></div></div>
+<section id="registro"><div class="bar"><h2>Chiamate ricevute</h2><button id="rileggi">Aggiorna</button></div>
+<div class="filtri"><input id="fCerca" type="search" placeholder="Cerca nome, numero o motivo" aria-label="Cerca"><select id="fDitta" aria-label="Azienda"><option value="">Tutte le aziende</option></select>
+<select id="fPeriodo" aria-label="Periodo"><option value="0">Oggi</option><option value="6">Ultimi 7 giorni</option><option value="29">Ultimi 30 giorni</option><option value="" selected>Tutto l’archivio</option></select>
+<select id="fStato" aria-label="Stato"><option value="">Tutti gli stati</option><option>Da richiamare</option><option>Richiamata</option><option>Passata in ufficio</option><option>Conclusa</option><option>Senza parole</option><option>Pubblicità</option><option>Archiviate</option></select></div>
+<div id="scelte" class="row" hidden><b id="quanteScelte" role="status"></b><button id="archiviaScelte">Archivia</button><button id="cancellaScelte" class="off">Cancella</button><button id="nessunaScelta">Deseleziona</button></div>
+<p id="avviso" role="status">Leggo le chiamate…</p><div id="elenco"></div></section></div>
+<div class="vista" id="v-agenda" hidden><section><h2>Agenda</h2><p>Appuntamenti presi al telefono, da oggi in poi. Quelli da confermare tengono già il posto: richiama il cliente e premi Confermato.</p><div id="agenda"></div></section></div>
+<div class="vista" id="v-ristorante" hidden>
+<section><div class="bar"><h2 id="rNome">Ristorante</h2><select id="rDitta" aria-label="Ristorante" hidden></select></div>
+<div class="row rgiorno"><button id="rPrima" aria-label="Giorno prima">←</button><input id="rGiorno" type="date" aria-label="Giorno"><button id="rDopo" aria-label="Giorno dopo">→</button><button id="rOggi">Oggi</button><b id="rDetto"></b></div>
+<p id="rAvviso" role="status"></p><div id="rServizi"></div></section>
+<div class="grid" style="margin-top:18px"><section><h2>Aggiungi una prenotazione</h2><p>Quelle prese di persona, online o a voce vanno scritte qui: Samantha conta anche questi coperti.</p>
+<form id="rNuova" autocomplete="off"><div class="due"><label>Ora<input id="rOra" type="time" required></label><label>Persone<input id="rPersone" type="number" min="1" max="500" required></label></div>
+<label>Nome<input id="rChi" maxlength="60" required></label><label>Telefono (facoltativo)<input id="rTel" type="tel" pattern="[+]?[0-9 ./\-]{6,25}"></label><label>Note e allergie (facoltative)<input id="rNote" maxlength="300"></label><button class="dark">Aggiungi</button></form></section>
+<section><h2>Impostazioni</h2><form id="rCoperti" class="row" autocomplete="off"><label>Coperti per servizio<input id="rQuanti" type="number" min="1" max="1000" required></label><button>Salva</button></form>
+<p id="rRegole"></p></section></div>
+<section style="margin-top:18px"><div class="bar"><h2>Menù e allergeni</h2><button id="rNuovoPiatto">Nuovo piatto</button></div><p>Samantha legge nomi, prezzi e allergeni da qui. Un allergene che manca qui è un errore che arriva al cliente: controlla ogni piatto con la cucina.</p>
+<form id="rPiatto" autocomplete="off" hidden><div class="due"><label>Nome<input id="pNome" maxlength="60" required></label><label>Prezzo in euro<input id="pPrezzo" type="number" min="0.5" max="999" step="0.01" required></label></div>
+<label>Categoria<select id="pCategoria" style="display:block;width:100%;margin-top:5px"><option>antipasti</option><option>primi</option><option>secondi</option><option>contorni</option><option>dolci</option></select></label>
+<fieldset><legend>Allergeni contenuti</legend><div id="pAllergeni" class="spunte"></div></fieldset><fieldset><legend>Dieta</legend><div class="spunte"><label><input type="checkbox" id="pVegetariano">Vegetariano</label><label><input type="checkbox" id="pVegano">Vegano</label></div></fieldset>
+<div class="row"><button class="dark">Salva piatto</button><button type="button" id="pAnnulla">Annulla</button><button type="button" id="pTogli" class="off">Togli dal menù</button></div></form><div id="rMenu"></div></section></div>
+<div class="vista" id="v-rivedere" hidden><section><h2>Da rivedere</h2>
+<p>Punti in cui Samantha forse ha sbagliato. Niente cambia da solo: gli errori che confermi restano in elenco finché non vengono corretti. Se va bene così, la stessa frase non viene più segnalata.</p><div id="revisione"></div></section></div>
+<div class="vista" id="v-numeri" hidden><section><h2>Chi chiama</h2><p>Sulla linea VoIP questi numeri sentono la loro ditta. Tutti gli altri, e i numeri nascosti, sentono la ditta scelta in alto. Il FRITZ!Box non cambia.</p>
+<form id="nuovoNumero" class="row" autocomplete="off"><input id="chiNumero" type="tel" required pattern="[+]?[0-9 ./\-]{6,25}" placeholder="Numero di telefono" aria-label="Numero di telefono" style="width:auto;flex:1 1 170px;margin:0">
+<input id="chiNome" maxlength="40" placeholder="Nome (facoltativo)" aria-label="Nome" style="width:auto;flex:1 1 150px;margin:0"><select id="chiDitta" required aria-label="Ditta che risponde a questo numero"><option value="">Scegli la ditta</option></select><button class="dark">Salva</button></form>
+<p id="avvisoNumeri" role="status" style="margin-top:12px"></p><div id="numeri"></div></section>
+<section style="margin-top:18px"><h2>Numeri bloccati</h2><p>A questi numeri Samantha saluta e chiude subito.</p><div id="bloccati"></div></section></div></main>
+<script>
+const g=id=>document.getElementById(id);
+let stato={},busy=false;
+function vai(v){if(!g('v-'+v))v='chiamate';document.querySelectorAll('.vista').forEach(x=>x.hidden=x.id!=='v-'+v);
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));history.replaceState(null,'','#'+v)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>vai(b.dataset.v));vai(location.hash.slice(1));
+function nota(t){g('msg').textContent=t}
+const FERMO=Error('Dimostrazione'),confirm=()=>true;let spegni;
+function avverti(){g('fumetto').textContent='Dimostrazione: qui i pulsanti non cambiano niente.';clearTimeout(spegni);spegni=setTimeout(()=>g('fumetto').textContent='',3500)}
+const NOMI={ristorante:'Demo ristorante',studio:'Demo studio medico',negozio:'Demo negozio',officina:'Demo officina'};
+const data=(n,h='00:00')=>{const d=new Date(),[o,m]=h.split(':');d.setDate(d.getDate()+n);d.setHours(+o,+m,0,0);return d},iso=d=>d.toLocaleDateString('sv');
+const lavorativo=n=>{for(let i=1;;i++){const d=data(i);if(d.getDay()%6&&!['1/1','6/1','25/4','1/5','2/6','15/8','1/11','8/12','25/12','26/12'].includes(d.getDate()+'/'+(d.getMonth()+1))&&!--n)return i}};
+const detto=(n,h)=>data(n).toLocaleDateString('it',{weekday:'long',day:'numeric',month:'long'})+' alle '+h;
+const CHIAMATE=[
+ [0,'08:12','officina',96,'Paolo Verdi','333 ••• ••01','Tagliando, chiede il primo posto libero',{oggetto:'Auto: utilitaria del 2019, 62.000 km',dettagli:'Preferisce la mattina. Lascia l’auto e torna la sera.',richiamo:1}],
+ [0,'08:47','studio',118,'','347 ••• ••02','Richiesta di ricetta',{pratiche:[{nome:'Ricetta',paziente:'Anna Bianchi',stato:'attesa',documento:true}],dettagli:'Farmaco di uso abituale, una confezione.',richiamo:1}],
+ [0,'09:31','ristorante',74,'Laura Neri','320 ••• ••03','Prenotazione per 4 persone',{}],
+ [0,'10:05','negozio',133,'Giorgio Riva','06 ••• ••04','Chiede se un lampadario si può montare su un soffitto basso',{oggetto:'Apparecchio: lampadario',dettagli:'Soffitto di 2,50 metri. Vuole parlare con un addetto prima di comprare.',richiamo:1}],
+ [0,'11:20','ristorante',22,'','02 ••• ••05','Offerta commerciale per l’energia elettrica',{pubblicita:'sicura'}],
+ [0,'12:02','ristorante',88,'Emma Clark','+44 ••• ••06','Prenotazione in inglese per 2 persone',{}],
+ [0,'15:40','officina',102,'Sara Galli','339 ••• ••07','Spia del motore accesa',{oggetto:'Auto: berlina diesel',dettagli:'La spia resta accesa da ieri. L’auto cammina normalmente.',richiamo:1}],
+ [0,'17:15','negozio',47,'','351 ••• ••08','Orari del sabato',{}],
+ [1,'08:30','studio',141,'','328 ••• ••09','Appuntamento e certificato',{pratiche:[{nome:'Appuntamento',paziente:'Luca Ferri',stato:'attesa',fissato:detto(lavorativo(2),'10:20')},{nome:'Certificato',paziente:'Luca Ferri',stato:'pronta',documento:true}],richiamo:1}],
+ [1,'10:11','officina',64,'Marta Conti','340 ••• ••10','Chiede se l’auto è pronta',{passata:1}],
+ [1,'11:52','ristorante',109,'Davide Costa','333 ••• ••11','Prenotazione con allergia alla frutta a guscio',{dettagli:'Il tavolo resta da confermare: allergia grave.',richiamo:1}],
+ [1,'16:08','negozio',9,'','','',{muta:1}],
+ [1,'18:33','ristorante',58,'Laura Neri','320 ••• ••03','Sposta la prenotazione alle 21:00',{}],
+ [2,'09:14','studio',76,'','06 ••• ••12','Chiede gli orari dello studio',{}],
+ [2,'10:40','negozio',155,'Franco Serra','349 ••• ••13','Reso di un articolo arrivato rotto',{oggetto:'Apparecchio: faretto da esterno',dettagli:'Ha la scatola e lo scontrino.',richiamo:1,fatto:1}],
+ [2,'15:27','officina',83,'Nadia Fontana','338 ••• ••14','Cambio gomme invernali',{oggetto:'Auto: monovolume',richiamo:1,fatto:1}],
+ [3,'11:05','studio',92,'','345 ••• ••15','Risultati delle analisi',{pratiche:[{nome:'Analisi',paziente:'Rosa Marini',stato:'parlare',parlare:true}],dettagli:'Vuole parlare con il medico. Nessuna risposta data al telefono.',richiamo:1}],
+ [3,'19:48','ristorante',67,'Piero Longo','331 ••• ••16','Chiede piatti senza glutine',{}],
+ [4,'09:55','negozio',71,'Irene Sala','320 ••• ••17','Tempi di consegna',{passata:1}],
+ [5,'16:30','officina',18,'','02 ••• ••18','Proposta di pubblicità su internet',{pubblicita:'sicura'}],
+ [6,'10:22','ristorante',95,'Carlo Ricci','347 ••• ••19','Tavolo per 12 persone',{dettagli:'Gruppo sopra le 8 persone: il tavolo resta da confermare.',richiamo:1,fatto:1}],
+ [12,'11:41','negozio',54,'Olga Testa','333 ••• ••20','Chiede il catalogo',{archiviata:1}],
+ [18,'17:03','officina',87,'Bruno Gatti','339 ••• ••21','Preventivo per i freni',{richiamo:1,fatto:1,archiviata:1}],
+].map(([n,h,slug,durata,nome,numero,motivo,x],i)=>({id:'demo'+i,slug,ditta:NOMI[slug],inizio:data(-n,h)/1000,durata,nome,numero,motivo,recapito:x.richiamo?numero:'',oggetto:'',dettagli:'',attesa:[],contatto:false,revocato:false,bloccato:false,ammesso:false,pubblicita:'',errore:'',consegnato:true,pratiche:[],...x,richiamo:!!x.richiamo,fatto:!!x.fatto,passata:!!x.passata,muta:!!x.muta,archiviata:!!x.archiviata}))
+ .filter(x=>x.inizio*1000<=Date.now()).sort((a,b)=>b.inizio-a.inizio);
+const g1=lavorativo(1),g2=lavorativo(2),g3=lavorativo(3);
+const AGENDA=[
+ {ditta:'officina',posto:'1',detto:detto(g1,'08:30'),paziente:'Paolo Verdi',motivo:'tagliando',numero:'333 ••• ••01',stato:'da confermare'},
+ {ditta:'studio',posto:'2',detto:detto(g2,'10:20'),paziente:'Luca Ferri',motivo:'visita',numero:'328 ••• ••09',stato:'confermato'},
+ {ditta:'studio',posto:'3',detto:detto(g2,'10:40'),paziente:'Anna Bianchi',motivo:'controllo',numero:'347 ••• ••02',stato:'confermato'},
+ {ditta:'officina',posto:'4',detto:detto(g3,'14:00'),paziente:'Sara Galli',motivo:'spia del motore',numero:'339 ••• ••07',stato:'da confermare'}];
+const punto=(posto,tipo,slug,n,h,prima,dettoDa,risposta,esito='')=>({id:'r'+posto,posto,tipo,ditta:NOMI[slug],quando:data(-n).toLocaleDateString('it',{day:'2-digit',month:'2-digit'})+' '+h,prima,detto:dettoDa,risposta,esito});
+const REVISIONE={quanti:2,
+ aperti:[punto(0,'Non ha saputo rispondere','negozio',1,'17:20','Mi dica pure.','Fate anche il montaggio la domenica?','Questo non lo so. Vuole che la faccia richiamare?'),
+  punto(1,'Ha rifatto la stessa domanda','officina',2,'15:27','Che auto ha?','È quella di mia moglie, la grigia.','Mi dice marca e modello dell’auto?')],
+ errori:[punto(2,'Non ha capito','ristorante',3,'19:48','Per quante persone?','Siamo in due più il passeggino.','Mi ripete per quante persone?','errore')],
+ decisi:[punto(3,'Parole straniere, forse capite male','ristorante',4,'20:10','Come posso aiutarla?','Avete la cheesecake?','Tra i dolci abbiamo tiramisù, torta di nocciole e sorbetto al limone.','bene')]};
+const NUMERI={numeri:[{numero:'333 ••• ••01',nome:'Prova officina',ditta:'officina',pronta:true},{numero:'347 ••• ••02',nome:'Prova studio',ditta:'studio',pronta:true}]};
+const TAVOLI=[
+ [0,'12:45',2,'Piero Longo','331 ••• ••16','arrivata',{}],[0,'13:00',4,'Famiglia Greco','','confermata',{note:'Seggiolone',fonte:'di persona'}],
+ [0,'20:00',2,'Emma Clark','+44 ••• ••06','confermata',{note:'Parla inglese'}],[0,'20:30',6,'Nadia Fontana','338 ••• ••14','confermata',{riconfermata:true,allergie:['latte']}],
+ [0,'21:00',4,'Laura Neri','320 ••• ••03','confermata',{note:'Spostata dalle 20:00'}],[0,'21:15',3,'Bruno Gatti','339 ••• ••21','disdetta',{}],
+ [1,'13:15',5,'Irene Sala','320 ••• ••17','confermata',{}],[1,'20:00',2,'Davide Costa','333 ••• ••11','da confermare',{allergie:['frutta a guscio'],grave:true}],
+ [1,'20:30',12,'Carlo Ricci','347 ••• ••19','confermata',{note:'Compleanno'}],[1,'21:00',8,'Olga Testa','333 ••• ••20','confermata',{}],
+ [2,'20:15',4,'Franco Serra','349 ••• ••13','confermata',{fonte:'online'}],[-1,'20:30',2,'Marta Conti','340 ••• ••10','non venuta',{}],
+].map(([n,h,persone,nome,numero,stato,x],i)=>({id:'t'+i,quando:iso(data(n))+'T'+h,servizio:h<'16'?'pranzo':'cena',persone,nome,numero,stato,allergie:[],grave:false,note:'',riconfermata:false,fonte:'telefono',...x}));
+const p=(nome,categoria,prezzo,allergeni,dieta='',finito=false)=>({nome,categoria,prezzo,allergeni:allergeni?allergeni.split(','):[],vegetariano:!!dieta,vegano:dieta==='vegano',finito});
+const LOCALE={ditta:'ristorante',nome:NOMI.ristorante,oggi:iso(data(0)),coperti:40,gruppo:8,prenotazioni:TAVOLI,
+ allergeni:['glutine','crostacei','uova','pesce','arachidi','soia','latte','frutta a guscio','sedano','senape','sesamo','solfiti','lupini','molluschi'],
+ giorni:Object.fromEntries(Array.from({length:22},(_,i)=>i-7).map(n=>[iso(data(n)),n%7===4||n===-3?[]:[['pranzo','12:30','15:00'],['cena','19:30','23:00']].map(([nome,da,a])=>({nome,da,a,chiuso:false,
+  presi:TAVOLI.filter(t=>t.quando.startsWith(iso(data(n)))&&t.servizio===nome&&['confermata','da confermare','arrivata'].includes(t.stato)).reduce((s,t)=>s+t.persone,0)}))])),
+ menu:[p('Bruschette al pomodoro','antipasti',6,'glutine','vegano'),p('Tagliere di salumi e formaggi','antipasti',14,'latte,solfiti'),p('Insalata di polpo','antipasti',13,'molluschi,sedano','',true),
+  p('Carbonara','primi',12,'glutine,uova,latte'),p('Tonnarelli cacio e pepe','primi',11,'glutine,latte','vegetariano'),p('Spaghetti alle vongole','primi',15,'glutine,molluschi,solfiti'),
+  p('Tagliata di manzo','secondi',19,''),p('Filetto di orata al forno','secondi',18,'pesce'),p('Polpette di ceci','secondi',12,'sesamo,sedano','vegano'),
+  p('Patate al forno','contorni',5,'','vegano'),p('Tiramisù','dolci',6,'glutine,uova,latte','vegetariano'),p('Torta di nocciole','dolci',6.5,'uova,latte,frutta a guscio','vegetariano'),p('Sorbetto al limone','dolci',5,'','vegano')]};
+const LETTURE={ditte:()=>({ditte:NOMI,attiva:'ristorante'}),numeri:()=>NUMERI,ristoranti:()=>({ristoranti:[LOCALE],motivo:''}),
+ stato:()=>({fase:'Pronta',ditta:'ristorante',sip:'Registrata',profilo:true,occupato:true,linea:true,fritz:'Registrata',ditta_fritz:'negozio',profilo_fritz:true}),
+ chiamate:()=>({telegram:true,ferme:0,chiamate:CHIAMATE,agenda:AGENDA,bloccati:['02 ••• ••05','02 ••• ••18'],revisione:REVISIONE})};
+async function api(op){if(LETTURE[op])return LETTURE[op]();avverti();throw FERMO}
+function aggiorna(s){
+ stato=s; const ok=s.fase==='Pronta';
+ for(const id of ['fase','sip','fritz']){g(id).textContent=s[id];g(id).className='pill'+(['Registrata','Pronta'].includes(s[id])?' ok':'')}
+ if(s.occupato)g('ditta').value=s.ditta;
+ g('ditta').disabled=s.occupato;g('avvia').disabled=busy||s.occupato||!g('ditta').value;
+ g('ferma').disabled=busy||!s.occupato||s.fase==='Arresto';
+ g('collega').disabled=busy||!ok||s.linea;g('scollega').disabled=busy||!s.linea;
+ const nome=x=>[...g('ditta').options].find(o=>o.value===x)?.text||x;
+ g('riassunto').textContent=s.linea?[['VoIP',s.sip,s.ditta],['FRITZ!Box',s.fritz,s.ditta_fritz]].filter(x=>x[2]).map(([l,st,d])=>l+': '+(st==='Registrata'?'risponde '+nome(d):st.toLowerCase())).join('  ·  '):ok?'Assistente pronta, linee scollegate':'Assistente: '+s.fase.toLowerCase();
+ g('infoFritz').textContent=s.ditta_fritz&&!s.profilo_fritz?'Scelta '+nome(s.ditta_fritz)+'. ':s.ditta_fritz?'Risponde '+nome(s.ditta_fritz)+'. Si collega e si scollega insieme alla linea VoIP.'+(s.fritz==='In registrazione'?' Se resta in registrazione controlla nome utente e indirizzo.':''):s.profilo_fritz?'Linea spenta, credenziali salvate.':'Un secondo numero, con la sua ditta. Si collega e si scollega insieme alla linea VoIP.';
+ g('info').textContent=s.fase==='Avvio'?'Sto caricando voce e modello sulla scheda. Attendi lo stato Pronta.':s.linea?'La linea è riservata alle chiamate in ingresso. Controlla lo stato di registrazione.':ok?'La ditta selezionata risponde sia sul web sia sulla linea VoIP, tranne ai numeri in Chi chiama. Il numero del FRITZ!Box ha la sua. Per cambiarla ferma l’assistente.':'Avvia l’assistente e scegli tra prova dal browser e linea VoIP.';
+}
+async function esegui(op,d={}){
+ if(busy)return;busy=true;aggiorna(stato);
+ try{const s=await api(op,d);busy=false;aggiorna(s);nota(op==='salva'?'Dati salvati sul PC. Linea ancora scollegata.':op==='salvafritz'?'Linea FRITZ!Box salvata. Se hai cambiato ditta, ferma e riavvia l’assistente per preparare le sue frasi.':'Comando ricevuto. Controlla lo stato.')}
+ catch(e){if(e!==FERMO)nota(op.startsWith('salva')?'Salvataggio fallito.':e.message)}
+ finally{busy=false;aggiorna(stato)}
+}
+g('avvia').onclick=()=>esegui('avvia',{ditta:g('ditta').value});
+g('ferma').onclick=()=>{if(confirm('Fermare anche eventuali chiamate in corso?'))esegui('ferma')};
+g('collega').onclick=()=>{if(confirm('Collegare la linea VoIP per '+g('ditta').selectedOptions[0].text+(stato.ditta_fritz&&stato.profilo_fritz?' e il FRITZ!Box per '+[...g('ditta').options].find(o=>o.value===stato.ditta_fritz)?.text:'')+'? La segretaria risponderà a chiunque chiami.'))esegui('collega')};
+g('scollega').onclick=()=>{if(confirm('Scollegare la linea e terminare eventuali chiamate?'))esegui('scollega')};
+async function segna(numero,blocca){
+ if(!confirm(blocca?'Bloccare '+numero+'? Alla prossima chiamata Samantha saluta e chiude subito.':'Non filtrare più '+numero+'?'))return;
+ await chiamate(blocca?'blocca':'sblocca',{numero})
+}
+function bottone(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+function rivedi(v){
+ const riga=(x,...bottoni)=>{const a=document.createElement('article'),s=document.createElement('span'),t=document.createElement('div');
+ s.className='pill'+(x.esito==='errore'?' off':x.esito?' ok':'');s.textContent=({errore:'Errore da correggere',bene:'Va bene così',corretto:'Corretto'})[x.esito]||x.tipo;
+ t.textContent=x.ditta+' · '+x.quando+(x.esito?' · '+x.tipo:'')+(x.prima?'\nSamantha: '+x.prima:'')+(x.detto?'\nChi chiama: '+x.detto:'')+(x.risposta?'\nSamantha: '+x.risposta:'');
+ a.append(s,t,...bottoni.map(([n,e])=>bottone(n,()=>chiamate('rivedi',{id:x.id,posto:x.posto,esito:e}))));return a};
+ g('quantiRivedere').textContent=v.quanti||'';
+ const righe=[...v.aperti.map(x=>riga(x,['È un errore','errore'],['Va bene così','bene'])),...v.errori.map(x=>riga(x,['Annulla','']))];
+ if(v.decisi.length){const d=document.createElement('details'),s=document.createElement('summary');s.textContent='Ultimi decisi';d.open=!!g('revisione').querySelector('details[open]');
+ d.append(s,...v.decisi.map(x=>x.esito==='bene'?riga(x,['Annulla','']):riga(x)));righe.push(d)}
+ g('revisione').replaceChildren(...(righe.length?righe:[vuoto('Niente da rivedere.')]))
+}
+let archivio=[],mostrate=50;const aperte=new Set(),scelte=new Set();
+function el(tag,classe,testo){const x=document.createElement(tag);if(classe)x.className=classe;if(testo!=null)x.textContent=testo;return x}
+const vuoto=t=>el('p','vuoto',t),tempo=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+const giorno=(n=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d/1000};
+const spam=x=>x.bloccato||x.pubblicita==='sicura'&&!x.ammesso;
+function statoDi(x){
+ if(spam(x))return 'Pubblicità';
+ if(x.pratiche.length?x.pratiche.some(p=>p.stato==='parlare'||p.stato==='attesa'&&p.parlare&&!p.fissato):x.richiamo&&!x.fatto)return 'Da richiamare';
+ return x.fatto?'Richiamata':x.passata?'Passata in ufficio':x.muta?'Senza parole':'Conclusa'
+}
+const chi=x=>x.nome||[...new Set(x.pratiche.map(p=>p.paziente).filter(Boolean))].join(', ');
+function telefona(n){return el('b','',n)}
+function dettaglio(x){
+ const td=el('td','dettaglio'),dl=el('dl','scheda');td.colSpan=7;
+ const voce=(t,v,larga)=>{if(!v)return;const d=el('div',larga?'larga':'');d.append(el('dt','',t));const dd=el('dd');dd.append(v);d.append(dd);dl.append(d)};
+ voce('Numero di chi chiama',x.numero?telefona(x.numero):'Nascosto');
+ if(x.recapito)voce('Richiamare al',telefona(x.recapito));else if(x.richiamo&&!x.pratiche.length&&!x.dettagli)voce('Richiamare al','Recapito non confermato');
+ if(x.nome)voce('Nome',x.nome+(x.contatto?' (dai contatti)':' (dichiarato)'));
+ if(x.revocato)voce('Richiamo','Non vuole essere richiamato');
+ if(x.oggetto){const [t,...v]=x.oggetto.split(': ');voce(t,v.join(': '))}
+ voce('Attenzione',x.attenzione);
+ if(x.attesa.length)voce('Attesa delle risposte','media '+x.attesa[0].toLocaleString('it')+' s, massima '+x.attesa[1].toLocaleString('it')+' s');
+ voce('Telegram',x.pubblicita==='sicura'?'Non inviata, è pubblicità':x.consegnato?'Consegnata':'Non consegnata'+(x.errore?' ('+x.errore+')':''));
+ voce('Motivo',x.motivo||'Non identificato',true);voce('Dettagli',x.dettagli,true);td.append(dl);
+ if(!spam(x))x.pratiche.forEach((p,i)=>{const r=el('div','pratica'),fatto=p.documento?'Pronta':'Fatta';
+ r.append(el('span','pill'+(p.stato==='pronta'?' ok':p.stato==='parlare'?' off':''),p.nome+(p.paziente?' · '+p.paziente:'')+' · '+({attesa:p.fissato?'fissato '+p.fissato:'da fare',pronta:fatto.toLowerCase(),parlare:'serve parlare'})[p.stato]),' ');
+ const metti=(t,stato)=>r.append(bottone(t,()=>chiamate('pratica',{id:x.id,posto:i,stato})));
+ if(p.stato==='attesa'){if(!p.fissato)metti(fatto,'pronta');metti('Serve parlare','parlare')}else{if(p.stato==='parlare')metti(fatto,'pronta');metti('Annulla','attesa')}
+ td.append(r)});
+ else if(x.numero)td.append(bottone('Non è pubblicità',()=>segna(x.numero,false)));
+ if(x.richiamo&&!x.pratiche.length&&!spam(x)){const b=bottone(x.fatto?'Rimetti da richiamare':'Segna come richiamata',()=>chiamate('pratica',{id:x.id,posto:0,stato:x.fatto?'attesa':'pronta'}));if(!x.fatto)b.className='dark';td.append(b)}
+ if(x.numero&&!x.bloccato&&!spam(x))td.append(bottone('È pubblicità, blocca',()=>segna(x.numero,true)));
+ td.append(bottone(x.archiviata?'Ripristina':'Archivia',()=>sposta(x.archiviata?'ripristina':'archivia',[x.id])));const via=bottone('Cancella',()=>sposta('cancella',[x.id]));via.className='off';td.append(via);
+ return td
+}
+function spunta(nome,si,f){const c=el('input');c.type='checkbox';c.checked=si;c.setAttribute('aria-label',nome);c.onchange=()=>{f(c.checked);tabella()};return c}
+async function sposta(op,id){
+ const quante=id.length===1?'questa chiamata':id.length+' chiamate',ferme=archivio.filter(x=>id.includes(x.id)&&!x.consegnato&&x.pubblicita!=='sicura').length,fare=archivio.filter(x=>id.includes(x.id)&&statoDi(x)==='Da richiamare').length;
+ if(op==='cancella'&&!confirm('Cancellare per sempre '+quante+'? Non si può recuperare.'+(fare?'\nAncora da richiamare: '+fare+'.':'')+(ferme?'\nNon ancora arrivate su Telegram: '+ferme+'.':'')))return;
+ for(let i=0;i<id.length;i+=50)if(!await chiamate(op,{id:id.slice(i,i+50)}))return;
+ scelte.clear();tabella()
+}
+function tabella(){
+ const cerca=g('fCerca').value.toLowerCase().trim(),da=g('fPeriodo').value,dal=da===''?0:giorno(+da);
+ const vecchie=g('fStato').value==='Archiviate';
+ const trovate=archivio.filter(x=>x.archiviata===vecchie&&x.inizio>=dal&&(!g('fDitta').value||x.slug===g('fDitta').value)&&(vecchie||!g('fStato').value||statoDi(x)===g('fStato').value)&&
+ (!cerca||[chi(x),x.numero,x.recapito,x.motivo,x.oggetto,x.dettagli,x.ditta].join(' ').toLowerCase().includes(cerca)));
+ for(const id of scelte)if(!trovate.some(x=>x.id===id))scelte.delete(id);
+ g('scelte').hidden=!scelte.size;g('quanteScelte').textContent=scelte.size===1?'1 selezionata':scelte.size+' selezionate';g('archiviaScelte').textContent=vecchie?'Ripristina':'Archivia';
+ if(!trovate.length){g('elenco').replaceChildren(vuoto(archivio.length?vecchie?'Nessuna chiamata archiviata con questi filtri.':'Nessuna chiamata con questi filtri.':'Nessuna chiamata registrata.'));return}
+ const t=el('table'),testa=el('thead'),r=el('tr'),corpo=el('tbody'),h0=el('th');h0.append(spunta('Seleziona tutte le chiamate trovate',trovate.every(x=>scelte.has(x.id)),si=>trovate.forEach(x=>si?scelte.add(x.id):scelte.delete(x.id))));r.append(h0);
+ for(const x of ['Data','Azienda','Chi chiama','Motivo','Durata','Stato']){const h=el('th','',x);h.scope='col';r.append(h)}testa.append(r);t.append(testa,corpo);
+ for(const x of trovate.slice(0,mostrate)){
+ const riga=el('tr','voce'+(aperte.has(x.id)?' aperta':'')),d=new Date(x.inizio*1000),stato=statoDi(x),su=aperte.has(x.id);
+ const quando=el('td','num'),apri=el('button','apri',x.inizio>=giorno()?'Oggi':x.inizio>=giorno(1)?'Ieri':d.toLocaleDateString('it',{day:'2-digit',month:'2-digit',year:'numeric'}));
+ apri.setAttribute('aria-expanded',su);apri.setAttribute('aria-label','Dettaglio della chiamata del '+d.toLocaleString('it',{dateStyle:'short',timeStyle:'short'}));apri.dataset.id=x.id;quando.append(apri,el('small','',d.toLocaleTimeString('it',{hour:'2-digit',minute:'2-digit'})));
+ const persona=el('td','',chi(x)||x.numero||'Numero nascosto');if(chi(x))persona.append(el('small','',x.numero||'Numero nascosto'));
+ const motivo=el('td','motivo',x.motivo||(x.muta?'Nessuna frase riconosciuta':'Non identificato'));if(x.oggetto)motivo.append(el('small','',x.oggetto));
+ const s=el('td');s.append(el('span','pill'+({'Da richiamare':' fare','Richiamata':' ok','Pubblicità':' off'}[stato]||''),stato));
+ if(x.pubblicita==='forse'&&!x.ammesso&&!x.bloccato)s.append(el('small','','Forse pubblicità'));if(!x.consegnato&&x.pubblicita!=='sicura')s.append(el('small','','Telegram non consegnato'));
+ const cella=el('td');cella.onclick=e=>e.stopPropagation();cella.append(spunta('Seleziona la chiamata del '+d.toLocaleString('it',{dateStyle:'short',timeStyle:'short'}),scelte.has(x.id),si=>si?scelte.add(x.id):scelte.delete(x.id)));
+ riga.append(cella,quando,el('td','',x.ditta),persona,motivo,el('td','num',tempo(x.durata)),s);
+ riga.onclick=()=>{if(getSelection().toString())return;su?aperte.delete(x.id):aperte.add(x.id);tabella();g('elenco').querySelector('[data-id="'+x.id+'"]').focus({preventScroll:true})};corpo.append(riga);
+ if(su){const r2=el('tr');r2.append(dettaglio(x));corpo.append(r2)}}
+ g('elenco').replaceChildren(t);
+ if(trovate.length>mostrate)g('elenco').append(bottone('Mostra altre ('+(trovate.length-mostrate)+')',()=>{mostrate+=50;tabella()}))
+}
+function riepilogo(){
+ const vere=archivio.filter(x=>!spam(x)),sette=vere.filter(x=>x.inizio>=giorno(6));
+ g('dOggi').textContent=vere.filter(x=>x.inizio>=giorno()).length;g('dSette').textContent=sette.length;
+ g('dRichiamare').firstChild.textContent=vere.filter(x=>!x.archiviata&&statoDi(x)==='Da richiamare').length;
+ g('dDurata').textContent=sette.length?tempo(sette.reduce((s,x)=>s+x.durata,0)/sette.length):'–'
+}
+for(const id of ['fCerca','fDitta','fPeriodo','fStato'])g(id).oninput=()=>{mostrate=50;tabella()};
+g('dRichiamare').onclick=()=>{g('fCerca').value=g('fDitta').value=g('fPeriodo').value='';g('fStato').value='Da richiamare';mostrate=50;tabella()};
+g('archiviaScelte').onclick=()=>sposta(g('fStato').value==='Archiviate'?'ripristina':'archivia',[...scelte]);g('cancellaScelte').onclick=()=>sposta('cancella',[...scelte]);g('nessunaScelta').onclick=()=>{scelte.clear();tabella()};
+async function chiamate(op='chiamate',d={}){
+ g('rileggi').disabled=true;
+ try{const r=await api(op,d);
+ g('avviso').className=r.ferme?'pill off':'';
+ g('avviso').textContent=!r.telegram?'Telegram non configurato: le chiamate restano solo qui.':r.ferme?'Non arrivate su Telegram: '+r.ferme+'.':'';
+ archivio=r.chiamate;riepilogo();tabella();
+ rivedi(r.revisione);
+ g('agenda').replaceChildren(...(r.agenda.length?r.agenda:[null]).map(x=>{if(!x)return vuoto('Nessun appuntamento da oggi in poi.');const a=document.createElement('article');const nome=[...g('ditta').options].find(o=>o.value===x.ditta)?.text||x.ditta;
+ if(x.stato){const s=document.createElement('span');s.className='pill'+(x.stato==='confermato'?' ok':'');s.textContent=x.stato==='confermato'?'Confermato':'Da confermare';a.append(s)}
+ a.append([nome,x.detto,x.paziente,x.nascita,x.motivo,x.numero].filter(Boolean).join(' · ')+' ',...(x.stato==='da confermare'?[bottone('Confermato',()=>chiamate('conferma',{ditta:x.ditta,posto:x.posto}))]:[]),
+ bottone('Libera il posto',()=>{if(confirm('Togliere l’appuntamento di '+x.detto+'? Chi ha prenotato non viene avvisato: va chiamato.'))chiamate('libera',{ditta:x.ditta,posto:x.posto})}));return a}));
+ g('bloccati').replaceChildren(...(r.bloccati.length?r.bloccati.map(n=>{const a=document.createElement('article');a.append(n+' ',bottone('Sblocca',()=>segna(n,false)));return a}):[vuoto('Nessun numero bloccato.')]));return true}
+ catch(e){if(e===FERMO)return false;g('avviso').className='pill off';g('avviso').textContent=op==='chiamate'?'Chiamate non lette. Riprova.':'Modifica non riuscita. Riprova.'}
+ finally{g('rileggi').disabled=false}
+}
+async function numeri(op='numeri',d={}){
+ try{const r=await api(op,d),nome=x=>[...g('ditta').options].find(o=>o.value===x)?.text||x;
+ g('avvisoNumeri').textContent=op==='numeri'?(r.numeri.length?'':'Nessun numero: tutti sentono la ditta scelta in alto.'):'Salvato. Vale dalla prossima chiamata.';
+ g('numeri').replaceChildren(...r.numeri.map(x=>{const a=document.createElement('article');
+ a.append([x.nome,x.numero].filter(Boolean).join(' · ')+' → '+nome(x.ditta)+(stato.occupato&&!x.pronta?'\nRisponde già, ma con più attesa: le sue frasi si preparano al prossimo avvio dell’assistente.':'')+' ',
+ bottone('Cambia',()=>{g('chiNumero').value=x.numero;g('chiNome').value=x.nome;g('chiDitta').value=x.ditta;g('chiDitta').focus()}),
+ bottone('Togli',()=>{if(confirm('Togliere '+(x.nome||x.numero)+'? Sentirà la ditta scelta in alto.'))numeri('cambianumero',{numero:x.numero})}));return a}));return true}
+ catch(e){if(e===FERMO)return false;g('avvisoNumeri').textContent=op==='numeri'?'Numeri non letti. Ricarica la pagina.':'Non salvato. Controlla il numero e la ditta.'}
+}
+g('nuovoNumero').onsubmit=async e=>{e.preventDefault();
+ if(await numeri('cambianumero',{numero:g('chiNumero').value.trim(),nome:g('chiNome').value.trim(),ditta:g('chiDitta').value}))g('nuovoNumero').reset()};
+let locali=[],giornoR='',modifica='';
+const loc=()=>locali.find(x=>x.ditta===g('rDitta').value)||locali[0],piu=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv')};
+async function ristorante(d){
+ try{const r=await api(d?'ristorante':'ristoranti',d?{...d,ditta:loc().ditta}:{});locali=r.ristoranti;g('navRistorante').hidden=!locali.length;
+ if(!locali.length){if(location.hash==='#ristorante')vai('chiamate');return true}
+ const scelto=g('rDitta').value;g('rDitta').replaceChildren(...locali.map(x=>new Option(x.nome,x.ditta)));if(scelto)g('rDitta').value=scelto;g('rDitta').hidden=locali.length<2;
+ giornoR=giornoR||loc().oggi;disegnaR();
+ const pieno=r.motivo==='pieno';g('rAvviso').className=r.motivo&&!pieno?'pill off':'';g('rAvviso').textContent=pieno?'':r.motivo||'';
+ return pieno?'pieno':!r.motivo}
+ catch(e){if(e===FERMO)return false;g('rAvviso').className='pill off';g('rAvviso').textContent=d?'Modifica non riuscita. Controlla i dati e riprova.':'Prenotazioni non lette. Riprova.';return false}
+}
+function disegnaR(){
+ const x=loc(),giorni=Object.keys(x.giorni);g('rNome').textContent=x.nome;g('rGiorno').value=giornoR;g('rGiorno').min=giorni[0];g('rGiorno').max=giorni[giorni.length-1];
+ g('rPrima').disabled=giornoR<=giorni[0];g('rDopo').disabled=giornoR>=giorni[giorni.length-1];
+ g('rDetto').textContent=new Date(giornoR+'T12:00').toLocaleDateString('it',{weekday:'long',day:'numeric',month:'long'});
+ if(document.activeElement!==g('rQuanti'))g('rQuanti').value=x.coperti;g('rRegole').textContent='Oltre '+x.gruppo+' persone Samantha prende la richiesta e il tavolo resta da confermare. Lo stesso per un’allergia grave.';
+ const servizi=x.giorni[giornoR]||[],oggi=x.prenotazioni.filter(p=>p.quando.startsWith(giornoR));
+ g('rServizi').replaceChildren(...(servizi.length?servizi.map(s=>{
+ const b=el('div'),testa=el('div','bar'),suoi=oggi.filter(p=>p.servizio===s.nome);
+ testa.append(el('h3','',(s.nome==='pranzo'?'Pranzo':'Cena')+' · '+s.da+'–'+s.a),el('span','pill'+(s.chiuso?' off':''),s.chiuso?'Chiuso':s.presi+' coperti su '+x.coperti));
+ if(giornoR>=x.oggi)testa.append(bottone(s.chiuso?'Riapri':'Chiudi alle prenotazioni',()=>{if(s.chiuso||!suoi.some(p=>['confermata','da confermare'].includes(p.stato))||confirm('Ci sono già prenotazioni: restano segnate e nessuno viene avvisato. Chiudere lo stesso?'))ristorante({op:'servizio',giorno:giornoR,servizio:s.nome,chiuso:!s.chiuso})}));
+ const barra=el('div','barra'),i=el('i',s.presi>=x.coperti?'piena':'');i.style.width=Math.min(100,s.presi/x.coperti*100)+'%';barra.append(i);b.append(testa,barra,...(suoi.length?suoi.map(rigaR):[vuoto('Nessuna prenotazione.')]));return b}):[vuoto('Giorno di chiusura.')]));
+ const cat=['antipasti','primi','secondi','contorni','dolci'];
+ g('rMenu').replaceChildren(...cat.flatMap(c=>{const p=x.menu.filter(m=>m.categoria===c);return p.length?[el('h3','',c),...p.map(m=>{const r=el('div','piatto'),d=el('div','',m.nome+' · '+m.prezzo.toLocaleString('it',{style:'currency',currency:'EUR'})+(m.vegano?' · vegano':m.vegetariano?' · vegetariano':'')),q=el('div','row');
+ d.append(el('small','',m.allergeni.length?'Contiene: '+m.allergeni.join(', '):'Nessun allergene scritto'));if(m.finito)q.append(el('span','pill off','Finito oggi'));
+ q.append(bottone(m.finito?'Di nuovo disponibile':'Finito oggi',()=>ristorante({op:'finito',nome:m.nome,finito:!m.finito})),bottone('Modifica',()=>apriPiatto(m)));r.append(d,q);return r})]:[]}))
+}
+function rigaR(p){
+ const r=el('div','tavolo'),d=el('div'),q=el('div','row'),via=['disdetta','non venuta'].includes(p.stato);
+ d.append(el('b',via?'via':'',p.nome),document.createTextNode(' · '+p.persone+(p.persone===1?' persona ':' persone ')));
+ d.append(el('span','pill'+({confermata:' ok',arrivata:' ok','da confermare':' fare'}[p.stato]||' off'),p.stato==='confermata'&&p.riconfermata?'Riconfermata':p.stato[0].toUpperCase()+p.stato.slice(1)));
+ if(p.allergie.length)d.append(el('span','allergia',(p.grave?'ALLERGIA GRAVE, parlare con il cliente: ':'Allergia o intolleranza: ')+p.allergie.join(', ')));else if(p.grave)d.append(el('span','allergia','ALLERGIA GRAVE, parlare con il cliente'));
+ const sotto=el('small');if(p.numero)sotto.append(telefona(p.numero));sotto.append([p.note,p.fonte==='telefono'?'presa da Samantha':p.fonte].filter(Boolean).map((t,i)=>(i||p.numero?' · ':'')+t).join(''));d.append(sotto);
+ const metti=(t,stato,chiedi)=>q.append(bottone(t,()=>{if(!chiedi||confirm(chiedi))ristorante({op:'stato',id:p.id,stato})}));
+ if(via)metti('Ripristina','confermata');else{if(p.stato==='da confermare')metti('Conferma','confermata');if(p.stato==='confermata'&&p.quando.slice(0,10)<=loc().oggi){metti('Arrivati','arrivata');metti('Non venuti','non venuta')}
+ if(p.stato==='arrivata')metti('Annulla arrivo','confermata');else metti('Disdici','disdetta','Disdire il tavolo di '+p.nome+'? Il cliente non viene avvisato.')}
+ r.append(el('b','',p.quando.slice(11)),d,q);return r
+}
+function apriPiatto(m){
+ modifica=m?m.nome:'';g('rPiatto').hidden=false;g('pNome').value=modifica;g('pPrezzo').value=m?m.prezzo:'';g('pCategoria').value=m?m.categoria:'primi';g('pVegetariano').checked=!!m?.vegetariano;g('pVegano').checked=!!m?.vegano;g('pTogli').hidden=!m;
+ g('pAllergeni').replaceChildren(...loc().allergeni.map(a=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=a;c.checked=!!m?.allergeni.includes(a);l.append(c,a);return l}));g('pNome').focus()
+}
+g('rNuovoPiatto').onclick=()=>apriPiatto();g('pAnnulla').onclick=()=>g('rPiatto').hidden=true;
+g('pTogli').onclick=async()=>{if(confirm('Togliere '+modifica+' dal menù?')&&await ristorante({op:'piatto',prima:modifica}))g('rPiatto').hidden=true};
+g('rPiatto').onsubmit=async e=>{e.preventDefault();const allergeni=[...g('pAllergeni').querySelectorAll('input:checked')].map(c=>c.value);
+ if(!allergeni.length&&!confirm('Nessun allergene segnato per '+g('pNome').value.trim()+'. È giusto?'))return;
+ if(await ristorante({op:'piatto',prima:modifica,piatto:{nome:g('pNome').value.trim(),categoria:g('pCategoria').value,prezzo:+g('pPrezzo').value,allergeni,vegetariano:g('pVegetariano').checked,vegano:g('pVegano').checked}}))g('rPiatto').hidden=true};
+g('rNuova').onsubmit=async e=>{e.preventDefault();const d={op:'aggiungi',quando:giornoR+'T'+g('rOra').value,persone:+g('rPersone').value,nome:g('rChi').value.trim(),numero:g('rTel').value.trim(),note:g('rNote').value.trim()};
+ let ok=await ristorante(d);if(ok==='pieno'){if(!confirm('I coperti non bastano per questo servizio. Aggiungere lo stesso?'))return;ok=await ristorante({...d,forza:true})}if(ok===true)g('rNuova').reset()};
+g('rCoperti').onsubmit=e=>{e.preventDefault();g('rQuanti').blur();ristorante({op:'coperti',coperti:+g('rQuanti').value})};
+g('rGiorno').onchange=()=>{if(g('rGiorno').value&&g('rGiorno').checkValidity()){giornoR=g('rGiorno').value}disegnaR()};g('rPrima').onclick=()=>{giornoR=piu(giornoR,-1);disegnaR()};g('rDopo').onclick=()=>{giornoR=piu(giornoR,1);disegnaR()};g('rOggi').onclick=()=>{giornoR=loc().oggi;disegnaR()};g('rDitta').onchange=disegnaR;
+g('rileggi').onclick=()=>chiamate();
+async function avvio(){
+ try{const elenco=await api('ditte');
+ for(const [slug,nome] of Object.entries(elenco.ditte)){g('ditta').add(new Option(nome,slug,false,slug===elenco.attiva));g('chiDitta').add(new Option(nome,slug));g('fDitta').add(new Option(nome,slug))}
+ aggiorna(await api('stato'));nota('Dati di esempio, nessun dispositivo collegato.')}
+ catch(e){nota('Pagina non caricata. Ricaricala.');return}
+ chiamate();numeri();ristorante();
+}
+avvio();
+</script></html>
