@@ -30,6 +30,11 @@ nav button[aria-current]{color:#103e39;border-color:#10564c}nav button:enabled:h
 .pill.fare{background:#fdf0cf;color:#6e4a00}#elenco td.dettaglio{background:#f7f9f4;padding:4px 18px 18px;cursor:default}.scheda{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 24px;margin:10px 0 6px}.scheda dt{font-size:12px;color:#516c68}
 .scheda dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.scheda .larga{grid-column:1/-1}.scheda a{color:#10564c;font-weight:600}.dettaglio button{padding:7px 12px;font-size:13px;margin:8px 8px 0 0}.vuoto{padding:26px 0;text-align:center}
 :focus-visible{outline:2px solid #10564c;outline-offset:2px}
+.calbarra{margin:14px 0 16px}.calbarra input,.calbarra select{width:auto;margin:0}.calbarra button[aria-pressed=true]{background:#10564c;color:white;border-color:#10564c}.scorri{overflow-x:auto}.cal{display:grid;font-size:13px;border:1px solid #dfe5dc;border-radius:14px;overflow:hidden}
+.cal>div{border-left:1px solid #e1e9e2;min-width:0}.cal>div.oreg{border-left:none}.cal .testa{padding:9px 4px;text-align:center;border-bottom:1px solid #d5ded3;font-weight:600}.cal .testa::first-letter{text-transform:uppercase}.cal .testa small{display:block;font-size:12px;font-weight:400;min-height:18px}.cal .testa.oggi{background:#cef4b6}
+.cal .mezze{padding:4px;border-bottom:1px solid #d5ded3}.corsia{position:relative;background:#eef1ea}.corsia .aperta{position:absolute;left:0;right:0;background:white}.corsia .riga{position:absolute;left:0;right:0;border-top:1px solid #dfe5dc}.corsia .ora{position:absolute;right:7px;transform:translateY(-50%);font-size:12px;color:#516c68;font-variant-numeric:tabular-nums}.corsia .ora.prima{transform:none}.corsia .adesso{position:absolute;left:0;right:0;border-top:2px solid #982f30}
+.app{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:100%;text-align:left;border:1px solid white;border-left:4px solid #10564c;border-radius:7px;background:#d9f0cc;color:#143633;padding:1px 6px;font-size:12px;line-height:1.35;overflow:hidden;font-weight:400}.app b,.app span{overflow-wrap:anywhere;max-width:100%}.corsia .app{position:absolute}.app.c1{background:#d5e6f5;border-left-color:#1f5f95}.app.c2{background:#ece0f5;border-left-color:#69409a}.app.attende{background:#fdf0cf;border-left-color:#a06c00}.app.passato{opacity:.6}.mezze .app+.app{margin-top:4px}
+dialog{border:1px solid #dfe5dc;border-radius:18px;padding:24px;width:min(440px,92%);color:#143633}dialog::backdrop{background:#0d494366}dialog button{margin:12px 8px 0 0}
 #fascia{background:#fdf0cf;color:#6e4a00;text-align:center;padding:9px 14px;font-weight:600;font-size:14px}
 #fumetto{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:92%;background:#103e39;color:white;padding:12px 20px;border-radius:14px;font-size:14px;box-shadow:0 6px 24px #0004}#fumetto:empty{display:none}
 @media(max-width:720px){.grid{grid-template-columns:1fr}section,.hero{padding:18px}main{margin:20px auto}.numeri4{grid-template-columns:1fr 1fr}
@@ -52,7 +57,7 @@ nav button[aria-current]{color:#103e39;border-color:#10564c}nav button:enabled:h
 <div class="grid">
 <section>
 <div class="bar"><h2>Linea VoIP</h2><span id="sip" class="pill">—</span></div>
-<p>Chiamate in ingresso al numero dedicato. Una conversazione alla volta su tutte e due le linee, fino a 5 minuti. Chi chiama nel frattempo sente occupato.</p>
+<p>Chiamate in ingresso al numero dedicato. Una conversazione alla volta su tutte e due le linee, fino a 10 minuti. Chi chiama nel frattempo sente occupato.</p>
 <div class="row"><button id="collega" class="dark" disabled>Collega</button><button id="scollega" class="off" disabled>Scollega</button></div>
 <hr><div class="bar"><h2>Linea FRITZ!Box</h2><span id="fritz" class="pill">—</span></div>
 <p id="infoFritz">Un secondo numero, con la sua ditta. Si collega e si scollega insieme alla linea VoIP.</p>
@@ -70,7 +75,9 @@ nav button[aria-current]{color:#103e39;border-color:#10564c}nav button:enabled:h
 <select id="fStato" aria-label="Stato"><option value="">Tutti gli stati</option><option>Da richiamare</option><option>Richiamata</option><option>Passata in ufficio</option><option>Conclusa</option><option>Senza parole</option><option>Pubblicità</option><option>Archiviate</option></select></div>
 <div id="scelte" class="row" hidden><b id="quanteScelte" role="status"></b><button id="archiviaScelte">Archivia</button><button id="cancellaScelte" class="off">Cancella</button><button id="nessunaScelta">Deseleziona</button></div>
 <p id="avviso" role="status">Leggo le chiamate…</p><div id="elenco"></div></section></div>
-<div class="vista" id="v-agenda" hidden><section><h2>Agenda</h2><p>Appuntamenti presi al telefono, da oggi in poi. Quelli da confermare tengono già il posto: richiama il cliente e premi Confermato.</p><div id="agenda"></div></section></div>
+<div class="vista" id="v-agenda" hidden><section><div class="bar"><h2>Agenda</h2><select id="aDitta" aria-label="Azienda dell’agenda"></select></div>
+<div class="row calbarra"><button id="aPrima" aria-label="Indietro">←</button><button id="aOggi">Oggi</button><button id="aDopo" aria-label="Avanti">→</button><input id="aGiorno" type="date" aria-label="Vai al giorno"><button data-a="settimana">Settimana</button><button data-a="giorno">Giorno</button><button data-a="elenco">Elenco</button></div>
+<p>Appuntamenti presi al telefono. Quelli da confermare, in giallo, tengono già il posto: richiama il cliente e premi Confermato.</p><div id="calendario" class="scorri"></div><div id="agenda" hidden></div></section><dialog id="aScheda" aria-label="Appuntamento"></dialog></div>
 <div class="vista" id="v-ristorante" hidden>
 <section><div class="bar"><h2 id="rNome">Ristorante</h2><select id="rDitta" aria-label="Ristorante" hidden></select></div>
 <div class="row rgiorno"><button id="rPrima" aria-label="Giorno prima">←</button><input id="rGiorno" type="date" aria-label="Giorno"><button id="rDopo" aria-label="Giorno dopo">→</button><button id="rOggi">Oggi</button><b id="rDetto"></b></div>
@@ -101,13 +108,16 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>vai(b.dataset.v
 function nota(t){g('msg').textContent=t}
 const FERMO=Error('Dimostrazione'),confirm=()=>true;let spegni;
 function avverti(){g('fumetto').textContent='Dimostrazione: qui i pulsanti non cambiano niente.';clearTimeout(spegni);spegni=setTimeout(()=>g('fumetto').textContent='',3500)}
-const NOMI={ristorante:'Demo ristorante',studio:'Demo studio medico',negozio:'Demo negozio',officina:'Demo officina'};
+const NOMI={ristorante:'Demo ristorante',studio:'Demo studio medico',negozio:'Demo negozio',officina:'Demo officina',parrucchiere:'Demo parrucchiere'};
 const data=(n,h='00:00')=>{const d=new Date(),[o,m]=h.split(':');d.setDate(d.getDate()+n);d.setHours(+o,+m,0,0);return d},iso=d=>d.toLocaleDateString('sv');
-const lavorativo=n=>{for(let i=1;;i++){const d=data(i);if(d.getDay()%6&&!['1/1','6/1','25/4','1/5','2/6','15/8','1/11','8/12','25/12','26/12'].includes(d.getDate()+'/'+(d.getMonth()+1))&&!--n)return i}};
+const festa=d=>['1/1','6/1','25/4','1/5','2/6','15/8','1/11','8/12','25/12','26/12'].includes(d.getDate()+'/'+(d.getMonth()+1));
+const lavorativo=n=>{for(let i=1;;i++){const d=data(i);if(d.getDay()%6&&!festa(d)&&!--n)return i}};
+const salone=n=>data(n).getDay()>1&&!festa(data(n));  // dal martedì al sabato
 const detto=(n,h)=>data(n).toLocaleDateString('it',{weekday:'long',day:'numeric',month:'long'})+' alle '+h;
 const CHIAMATE=[
  [0,'08:12','officina',96,'Paolo Verdi','333 ••• ••01','Tagliando, chiede il primo posto libero',{oggetto:'Auto: utilitaria del 2019, 62.000 km',dettagli:'Preferisce la mattina. Lascia l’auto e torna la sera.',richiamo:1}],
  [0,'08:47','studio',118,'','347 ••• ••02','Richiesta di ricetta',{pratiche:[{nome:'Ricetta',paziente:'Anna Bianchi',stato:'attesa',documento:true}],dettagli:'Farmaco di uso abituale, una confezione.',richiamo:1}],
+ [0,'09:05','parrucchiere',82,'Elena Fabbri','328 ••• ••22','Appuntamento per colore e piega',{}],
  [0,'09:31','ristorante',74,'Laura Neri','320 ••• ••03','Prenotazione per 4 persone',{}],
  [0,'10:05','negozio',133,'Giorgio Riva','06 ••• ••04','Chiede se un lampadario si può montare su un soffitto basso',{oggetto:'Apparecchio: lampadario',dettagli:'Soffitto di 2,50 metri. Vuole parlare con un addetto prima di comprare.',richiamo:1}],
  [0,'11:20','ristorante',22,'','02 ••• ••05','Offerta commerciale per l’energia elettrica',{pubblicita:'sicura'}],
@@ -115,11 +125,13 @@ const CHIAMATE=[
  [0,'15:40','officina',102,'Sara Galli','339 ••• ••07','Spia del motore accesa',{oggetto:'Auto: berlina diesel',dettagli:'La spia resta accesa da ieri. L’auto cammina normalmente.',richiamo:1}],
  [0,'17:15','negozio',47,'','351 ••• ••08','Orari del sabato',{}],
  [1,'08:30','studio',141,'','328 ••• ••09','Appuntamento e certificato',{pratiche:[{nome:'Appuntamento',paziente:'Luca Ferri',stato:'attesa',fissato:detto(lavorativo(2),'10:20')},{nome:'Certificato',paziente:'Luca Ferri',stato:'pronta',documento:true}],richiamo:1}],
+ [1,'09:40','parrucchiere',61,'Ugo Marchi','349 ••• ••23','Appuntamento per taglio uomo e barba',{}],
  [1,'10:11','officina',64,'Marta Conti','340 ••• ••10','Chiede se l’auto è pronta',{passata:1}],
  [1,'11:52','ristorante',109,'Davide Costa','333 ••• ••11','Prenotazione con allergia alla frutta a guscio',{dettagli:'Il tavolo resta da confermare: allergia grave.',richiamo:1}],
  [1,'16:08','negozio',9,'','','',{muta:1}],
  [1,'18:33','ristorante',58,'Laura Neri','320 ••• ••03','Sposta la prenotazione alle 21:00',{}],
  [2,'09:14','studio',76,'','06 ••• ••12','Chiede gli orari dello studio',{}],
+ [2,'10:02','parrucchiere',95,'Silvia Moro','333 ••• ••24','Colore, ha detto di avere un’allergia',{dettagli:'L’appuntamento resta da confermare: decide il salone.',richiamo:1}],
  [2,'10:40','negozio',155,'Franco Serra','349 ••• ••13','Reso di un articolo arrivato rotto',{oggetto:'Apparecchio: faretto da esterno',dettagli:'Ha la scatola e lo scontrino.',richiamo:1,fatto:1}],
  [2,'15:27','officina',83,'Nadia Fontana','338 ••• ••14','Cambio gomme invernali',{oggetto:'Auto: monovolume',richiamo:1,fatto:1}],
  [3,'11:05','studio',92,'','345 ••• ••15','Risultati delle analisi',{pratiche:[{nome:'Analisi',paziente:'Rosa Marini',stato:'parlare',parlare:true}],dettagli:'Vuole parlare con il medico. Nessuna risposta data al telefono.',richiamo:1}],
@@ -132,11 +144,25 @@ const CHIAMATE=[
 ].map(([n,h,slug,durata,nome,numero,motivo,x],i)=>({id:'demo'+i,slug,ditta:NOMI[slug],inizio:data(-n,h)/1000,durata,nome,numero,motivo,recapito:x.richiamo?numero:'',oggetto:'',dettagli:'',attesa:[],contatto:false,revocato:false,bloccato:false,ammesso:false,pubblicita:'',errore:'',consegnato:true,pratiche:[],...x,richiamo:!!x.richiamo,fatto:!!x.fatto,passata:!!x.passata,muta:!!x.muta,archiviata:!!x.archiviata}))
  .filter(x=>x.inizio*1000<=Date.now()).sort((a,b)=>b.inizio-a.inizio);
 const g1=lavorativo(1),g2=lavorativo(2),g3=lavorativo(3);
+const posto=(ditta,n,h,paziente,motivo,numero,stato,x={})=>({ditta,posto:ditta+n+h+(x.chi||''),quando:iso(data(n))+'T'+h,mezza:false,detto:data(n).toLocaleDateString('it',{weekday:'long',day:'numeric',month:'long'})+(x.mezza?h<'13'?', mattina':', pomeriggio':' alle '+h),paziente,nascita:'',motivo,numero,stato,...x});
+// il salone: cinque giornate tipo, che girano sui giorni di apertura
+const GIORNATE=[
+ [['09:00',90,'Giulia','Elena Fabbri','colore, piega',22],['09:30',45,'Marco','Ugo Marchi','taglio uomo, barba',23],['11:00',30,'Marco','Davide Sarti','taglio uomo',25],['11:30',45,'Giulia','Paola Grandi','taglio donna',26],['15:00',90,'Giulia','Silvia Moro','colore, ha detto di avere un’allergia',24,1],['16:00',30,'Marco','Tommaso Leoni','taglio bambino',27],['17:30',30,'Marco','Andrea Villa','taglio uomo',28]],
+ [['09:30',30,'Marco','Renzo Bassi','taglio uomo',29],['10:00',120,'Giulia','Chiara Donati','mèche',30],['12:00',30,'Marco','Ivo Santi','taglio uomo',31],['14:30',75,'Giulia','Teresa Monti','taglio donna, piega',32],['17:00',15,'Marco','Fabio Orsi','barba',33]],
+ [['09:00',45,'Marco','Gianna Poli','taglio donna',34],['10:30',60,'Giulia','Marta Rinaldi','acconciatura',35],['11:00',30,'Marco','Pietro Alba','taglio uomo',36],['15:30',120,'Giulia','Nora Vitali','permanente',37,1],['16:30',45,'Marco','Aldo Ferro','taglio uomo, barba',38],['17:30',30,'Marco','Luigi Testi','taglio uomo',39]],
+ [['10:00',30,'Marco','Enzo Riva','taglio uomo',40],['10:00',75,'Giulia','Ada Colombo','taglio donna, piega',41],['14:00',90,'Giulia','Lucia Pace','colore',42],['17:00',30,'Marco','Dario Neri','taglio uomo',43]],
+ [['09:00',30,'Giulia','Ines Valli','piega',44],['09:00',30,'Marco','Mauro Greco','taglio uomo',45],['09:45',45,'Giulia','Carla Meli','taglio donna',46],['10:00',30,'Marco','Leo Galli','taglio bambino',47],['11:00',60,'Giulia','Vera Fontana','acconciatura',48],['14:30',30,'Marco','Nino Conte','taglio uomo',49],['15:00',30,'Giulia','Emma Rossi','piega',50],['16:00',45,'Marco','Sandro Pini','taglio uomo, barba',51]]];
+const APERTI=Array.from({length:36},(_,i)=>i-14).filter(salone),primoAperto=APERTI.findIndex(n=>n>0);
 const AGENDA=[
- {ditta:'officina',posto:'1',detto:detto(g1,'08:30'),paziente:'Paolo Verdi',motivo:'tagliando',numero:'333 ••• ••01',stato:'da confermare'},
- {ditta:'studio',posto:'2',detto:detto(g2,'10:20'),paziente:'Luca Ferri',motivo:'visita',numero:'328 ••• ••09',stato:'confermato'},
- {ditta:'studio',posto:'3',detto:detto(g2,'10:40'),paziente:'Anna Bianchi',motivo:'controllo',numero:'347 ••• ••02',stato:'confermato'},
- {ditta:'officina',posto:'4',detto:detto(g3,'14:00'),paziente:'Sara Galli',motivo:'spia del motore',numero:'339 ••• ••07',stato:'da confermare'}];
+ ...APERTI.flatMap((n,i)=>GIORNATE[(i-primoAperto+50)%5].map(([h,minuti,chi,nome,m,tel,attende])=>posto('parrucchiere',n,h,nome,m+' · con '+chi,'333 ••• ••'+tel,attende&&n>=0?'da confermare':'confermato',{minuti,chi}))),
+ posto('officina',g1,'08:00','Paolo Verdi','tagliando','333 ••• ••01','da confermare',{mezza:true}),
+ posto('officina',g1,'14:00','Remo Fossi','cambio gomme','347 ••• ••52','confermato',{mezza:true}),
+ posto('officina',g2,'08:00','Lidia Serra','revisione','320 ••• ••53','confermato',{mezza:true}),
+ posto('officina',g3,'14:00','Sara Galli','spia del motore','339 ••• ••07','da confermare',{mezza:true}),
+ ...[[g1,'09:00','Pietro Sala','controllo',54],[g1,'09:20','Gina Moretti','visita',55],[g1,'16:40','Aldo Marini','visita',56],[g2,'10:20','Luca Ferri','visita',9],[g2,'10:40','Anna Bianchi','controllo',2],[g3,'11:00','Rita Longhi','visita',57],[g3,'17:20','Mario Bosco','controllo',58]]
+  .map(([n,h,nome,m,tel])=>posto('studio',n,h,nome,m,'3•• ••• ••'+String(tel).padStart(2,'0'),'confermato'))];
+const AGENDE=Object.fromEntries([['officina',30,()=>['08:00-13:00','14:00-18:00']],['studio',20,()=>['09:00-12:30','16:00-19:00']],['parrucchiere',30,d=>[d.getDay()===6?'09:00-18:00':'09:00-19:00']]].map(([s,minuti,ore])=>[s,{minuti,
+ aperto:Object.fromEntries(Array.from({length:98},(_,i)=>i-31).map(n=>[iso(data(n)),(s==='parrucchiere'?salone(n):data(n).getDay()%6&&!festa(data(n)))?ore(data(n)):[]]))}]));
 const punto=(posto,tipo,slug,n,h,prima,dettoDa,risposta,esito='')=>({id:'r'+posto,posto,tipo,ditta:NOMI[slug],quando:data(-n).toLocaleDateString('it',{day:'2-digit',month:'2-digit'})+' '+h,prima,detto:dettoDa,risposta,esito});
 const REVISIONE={quanti:2,
  aperti:[punto(0,'Non ha saputo rispondere','negozio',1,'17:20','Mi dica pure.','Fate anche il montaggio la domenica?','Questo non lo so. Vuole che la faccia richiamare?'),
@@ -163,7 +189,7 @@ const LOCALE={ditta:'ristorante',nome:NOMI.ristorante,oggi:iso(data(0)),coperti:
   p('Patate al forno','contorni',5,'','vegano'),p('Tiramisù','dolci',6,'glutine,uova,latte','vegetariano'),p('Torta di nocciole','dolci',6.5,'uova,latte,frutta a guscio','vegetariano'),p('Sorbetto al limone','dolci',5,'','vegano')]};
 const LETTURE={ditte:()=>({ditte:NOMI,attiva:'ristorante'}),numeri:()=>NUMERI,ristoranti:()=>({ristoranti:[LOCALE],motivo:''}),
  stato:()=>({fase:'Pronta',ditta:'ristorante',sip:'Registrata',profilo:true,occupato:true,linea:true,fritz:'Registrata',ditta_fritz:'negozio',profilo_fritz:true}),
- chiamate:()=>({telegram:true,ferme:0,chiamate:CHIAMATE,agenda:AGENDA,bloccati:['02 ••• ••05','02 ••• ••18'],revisione:REVISIONE})};
+ chiamate:()=>({telegram:true,ferme:0,chiamate:CHIAMATE,agenda:AGENDA,agende:AGENDE,bloccati:['02 ••• ••05','02 ••• ••18'],revisione:REVISIONE})};
 async function api(op){if(LETTURE[op])return LETTURE[op]();avverti();throw FERMO}
 function aggiorna(s){
  stato=s; const ok=s.fase==='Pronta';
@@ -213,14 +239,15 @@ function statoDi(x){
  if(x.pratiche.length?x.pratiche.some(p=>p.stato==='parlare'||p.stato==='attesa'&&p.parlare&&!p.fissato):x.richiamo&&!x.fatto)return 'Da richiamare';
  return x.fatto?'Richiamata':x.passata?'Passata in ufficio':x.muta?'Senza parole':'Conclusa'
 }
-const chi=x=>x.nome||[...new Set(x.pratiche.map(p=>p.paziente).filter(Boolean))].join(', ');
+const chi=x=>x.rubrica||x.nome||[...new Set(x.pratiche.map(p=>p.paziente).filter(Boolean))].join(', ');
 function telefona(n){return el('b','',n)}
 function dettaglio(x){
  const td=el('td','dettaglio'),dl=el('dl','scheda');td.colSpan=7;
  const voce=(t,v,larga)=>{if(!v)return;const d=el('div',larga?'larga':'');d.append(el('dt','',t));const dd=el('dd');dd.append(v);d.append(dd);dl.append(d)};
  voce('Numero di chi chiama',x.numero?telefona(x.numero):'Nascosto');
  if(x.recapito)voce('Richiamare al',telefona(x.recapito));else if(x.richiamo&&!x.pratiche.length&&!x.dettagli)voce('Richiamare al','Recapito non confermato');
- if(x.nome)voce('Nome',x.nome+(x.contatto?' (dai contatti)':' (dichiarato)'));
+ if(x.rubrica)voce('Nome in rubrica',x.rubrica);
+ if(x.nome&&x.nome!==x.rubrica)voce('Nome',x.nome+(x.contatto?' (dai contatti)':' (dichiarato)'));
  if(x.revocato)voce('Richiamo','Non vuole essere richiamato');
  if(x.oggetto){const [t,...v]=x.oggetto.split(': ');voce(t,v.join(': '))}
  voce('Attenzione',x.attenzione);
@@ -249,7 +276,7 @@ function tabella(){
  const cerca=g('fCerca').value.toLowerCase().trim(),da=g('fPeriodo').value,dal=da===''?0:giorno(+da);
  const vecchie=g('fStato').value==='Archiviate';
  const trovate=archivio.filter(x=>x.archiviata===vecchie&&x.inizio>=dal&&(!g('fDitta').value||x.slug===g('fDitta').value)&&(vecchie||!g('fStato').value||statoDi(x)===g('fStato').value)&&
- (!cerca||[chi(x),x.numero,x.recapito,x.motivo,x.oggetto,x.dettagli,x.ditta].join(' ').toLowerCase().includes(cerca)));
+ (!cerca||[chi(x),x.nome,x.numero,x.recapito,x.motivo,x.oggetto,x.dettagli,x.ditta].join(' ').toLowerCase().includes(cerca)));
  for(const id of scelte)if(!trovate.some(x=>x.id===id))scelte.delete(id);
  g('scelte').hidden=!scelte.size;g('quanteScelte').textContent=scelte.size===1?'1 selezionata':scelte.size+' selezionate';g('archiviaScelte').textContent=vecchie?'Ripristina':'Archivia';
  if(!trovate.length){g('elenco').replaceChildren(vuoto(archivio.length?vecchie?'Nessuna chiamata archiviata con questi filtri.':'Nessuna chiamata con questi filtri.':'Nessuna chiamata registrata.'));return}
@@ -286,10 +313,7 @@ async function chiamate(op='chiamate',d={}){
  g('avviso').textContent=!r.telegram?'Telegram non configurato: le chiamate restano solo qui.':r.ferme?'Non arrivate su Telegram: '+r.ferme+'.':'';
  archivio=r.chiamate;riepilogo();tabella();
  rivedi(r.revisione);
- g('agenda').replaceChildren(...(r.agenda.length?r.agenda:[null]).map(x=>{if(!x)return vuoto('Nessun appuntamento da oggi in poi.');const a=document.createElement('article');const nome=[...g('ditta').options].find(o=>o.value===x.ditta)?.text||x.ditta;
- if(x.stato){const s=document.createElement('span');s.className='pill'+(x.stato==='confermato'?' ok':'');s.textContent=x.stato==='confermato'?'Confermato':'Da confermare';a.append(s)}
- a.append([nome,x.detto,x.paziente,x.nascita,x.motivo,x.numero].filter(Boolean).join(' · ')+' ',...(x.stato==='da confermare'?[bottone('Confermato',()=>chiamate('conferma',{ditta:x.ditta,posto:x.posto}))]:[]),
- bottone('Libera il posto',()=>{if(confirm('Togliere l’appuntamento di '+x.detto+'? Chi ha prenotato non viene avvisato: va chiamato.'))chiamate('libera',{ditta:x.ditta,posto:x.posto})}));return a}));
+ presi=r.agenda;agende=r.agende;disegnaA();
  g('bloccati').replaceChildren(...(r.bloccati.length?r.bloccati.map(n=>{const a=document.createElement('article');a.append(n+' ',bottone('Sblocca',()=>segna(n,false)));return a}):[vuoto('Nessun numero bloccato.')]));return true}
  catch(e){if(e===FERMO)return false;g('avviso').className='pill off';g('avviso').textContent=op==='chiamate'?'Chiamate non lette. Riprova.':'Modifica non riuscita. Riprova.'}
  finally{g('rileggi').disabled=false}
@@ -305,6 +329,46 @@ async function numeri(op='numeri',d={}){
 }
 g('nuovoNumero').onsubmit=async e=>{e.preventDefault();
  if(await numeri('cambianumero',{numero:g('chiNumero').value.trim(),nome:g('chiNome').value.trim(),ditta:g('chiDitta').value}))g('nuovoNumero').reset()};
+let presi=[],agende={},giornoA=iso(data(APERTI.find(n=>n>=0))),vistaA=innerWidth<720?'giorno':'settimana';
+const nomeDitta=s=>[...g('ditta').options].find(o=>o.value===s)?.text||s,oggiA=()=>new Date().toLocaleDateString('sv'),minutiDi=h=>+h.slice(0,2)*60+ +h.slice(3,5),oraDi=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const lunedi=d=>piu(d,-((new Date(d+'T12:00').getDay()+6)%7));
+function azioniA(x,dopo=()=>{}){if(x.quando.slice(0,10)<oggiA())return [];
+ return [...(x.stato==='da confermare'?[bottone('Confermato',()=>{dopo();chiamate('conferma',{ditta:x.ditta,posto:x.posto})})]:[]),
+ bottone('Libera il posto',()=>{if(confirm('Togliere l’appuntamento di '+x.detto+'? Chi ha prenotato non viene avvisato: va chiamato.')){dopo();chiamate('libera',{ditta:x.ditta,posto:x.posto})}})]}
+function statoA(x){return x.stato?[el('span','pill'+(x.stato==='confermato'?' ok':' fare'),x.stato==='confermato'?'Confermato':'Da confermare')]:[]}
+function apriA(x){const d=g('aScheda'),l=el('dl','scheda');
+ for(const [t,v] of [['Quando',x.detto],['Durata',x.mezza?'':(x.minuti||agende[x.ditta]?.minuti||30)+' minuti'],['Nome',x.paziente],['Data di nascita',x.nascita],['Per',x.motivo],['Telefono',x.numero&&telefona(x.numero)]])if(v){const r=el('div'),dd=el('dd');dd.append(v);r.append(el('dt','',t),dd);l.append(r)}
+ d.replaceChildren(el('h2','',nomeDitta(x.ditta)),...statoA(x),l,...azioniA(x,()=>d.close()),bottone('Chiudi',()=>d.close()));d.showModal();d.lastChild.focus()}
+function bloccoA(x,tutti){const b=el('button','app'+(x.stato==='da confermare'?' attende':x.chi&&tutti.indexOf(x.chi)>0?' c'+Math.min(2,tutti.indexOf(x.chi)):'')+(x.quando.slice(0,10)<oggiA()?' passato':''));
+ b.append(el('b','',(x.mezza?'':x.quando.slice(11)+' ')+(x.paziente||'Senza nome')),el('span','',x.motivo||''));b.title=[x.detto,x.paziente,x.motivo].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.title+(x.stato==='da confermare'?', da confermare':''));b.onclick=()=>apriA(x);return b}
+function corsieA(v){let gruppo=[],fine=0;const chiudi=()=>{const n=Math.max(...gruppo.map(x=>x.posto))+1;gruppo.forEach(x=>x.di=n);gruppo=[]};
+ for(const x of v.sort((a,b)=>a.da-b.da)){if(gruppo.length&&x.da>=fine)chiudi();if(!gruppo.length)fine=0;let n=0;while(gruppo.some(y=>y.posto===n&&y.a>x.da))n++;x.posto=n;gruppo.push(x);fine=Math.max(fine,x.a)}
+ if(gruppo.length)chiudi();return v}
+function disegnaA(){
+ const s=g('aDitta'),slug=[...new Set([...Object.keys(agende),...presi.map(x=>x.ditta)])].sort((a,b)=>nomeDitta(a).localeCompare(nomeDitta(b))),oggi=oggiA();
+ if(slug.join()!==[...s.options].map(o=>o.value).join()){const prima=s.value;s.replaceChildren(...slug.map(x=>new Option(nomeDitta(x),x)));s.value=slug.includes(prima)?prima:presi.find(x=>x.quando.slice(0,10)>=oggi)?.ditta||slug[0]||''}
+ giornoA=giornoA||oggi;g('aGiorno').value=giornoA;document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===vistaA));
+ const lista=vistaA==='elenco',mia=presi.filter(x=>x.ditta===s.value);g('agenda').hidden=!lista;g('calendario').hidden=lista;for(const id of ['aPrima','aOggi','aDopo','aGiorno'])g(id).disabled=lista;
+ if(lista){const v=mia.filter(x=>x.quando.slice(0,10)>=oggi);
+ g('agenda').replaceChildren(...(v.length?v.map(x=>{const a=el('article');a.append(...statoA(x),[x.detto,x.paziente,x.nascita,x.motivo,x.numero].filter(Boolean).join(' · ')+' ',...azioniA(x));return a}):[vuoto('Nessun appuntamento da oggi in poi.')]));return}
+ const conf=agende[s.value]||{minuti:30,aperto:{}},primo=vistaA==='giorno'?giornoA:lunedi(giornoA),giorni=Array.from({length:vistaA==='giorno'?1:7},(_,i)=>piu(primo,i)),persone=[...new Set(mia.map(x=>x.chi).filter(Boolean))].sort();
+ const fasce=d=>(conf.aperto[d]||[]).map(f=>f.split('-').map(minutiDi)),del=d=>mia.filter(x=>x.quando.startsWith(d)),durata=x=>x.minuti||conf.minuti;
+ const orari=del2=>del2.map(x=>({x,da:minutiDi(x.quando.slice(11)),a:minutiDi(x.quando.slice(11))+durata(x)})),limiti=giorni.flatMap(d=>[...fasce(d).flat(),...orari(del(d).filter(x=>!x.mezza)).flatMap(v=>[v.da,v.a])]);
+ const da=Math.floor(Math.min(...(limiti.length?limiti:[540]))/60)*60,a=Math.ceil(Math.max(...(limiti.length?limiti:[1080]))/60)*60,px=conf.minuti<30?1.7:1.15,alto=(a-da)*px;
+ const c=el('div','cal'),mezze=giorni.some(d=>del(d).some(x=>x.mezza));c.style.gridTemplateColumns='54px repeat('+giorni.length+',minmax(0,1fr))';if(giorni.length>1)c.style.minWidth='760px';
+ c.append(el('div','testa oreg'));for(const d of giorni){const n=del(d).length,t=el('div','testa'+(d===oggi?' oggi':''),new Date(d+'T12:00').toLocaleDateString('it',giorni.length>1?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ t.append(el('small','',n?n===1?'1 appuntamento':n+' appuntamenti':conf.aperto[d]&&!conf.aperto[d].length?'chiuso':''));c.append(t)}
+ if(mezze){c.append(el('div','mezze oreg'));for(const d of giorni){const m=el('div','mezze');for(const x of del(d).filter(x=>x.mezza)){const b=bloccoA(x,persone);b.prepend(el('small','',+x.quando.slice(11,13)<13?'Mattina':'Pomeriggio'));m.append(b)}c.append(m)}}
+ const su=(e,m)=>{e.style.top=(m-da)*px+'px';return e},ore=el('div','corsia oreg');ore.style.height=alto+'px';for(let m=da;m<a;m+=60)ore.append(su(el('span','ora'+(m===da?' prima':''),oraDi(m)),m));c.append(ore);
+ for(const d of giorni){const k=el('div','corsia');k.style.height=alto+'px';
+ for(const [i,f] of fasce(d)){const z=su(el('i','aperta'),i);z.style.height=(f-i)*px+'px';k.append(z)}for(let m=da+60;m<a;m+=60)k.append(su(el('i','riga'),m));
+ for(const v of corsieA(orari(del(d).filter(x=>!x.mezza)))){const b=su(bloccoA(v.x,persone),v.da);b.style.height=Math.max(20,(v.a-v.da)*px)+'px';b.style.left=v.posto/v.di*100+'%';b.style.width=100/v.di+'%';k.append(b)}
+ const ora=new Date(),m=ora.getHours()*60+ora.getMinutes();if(d===oggi&&m>da&&m<a)k.append(su(el('i','adesso'),m));c.append(k)}
+ const sx=g('calendario').scrollLeft;g('calendario').replaceChildren(c);g('calendario').scrollLeft=sx
+}
+const muoviA=n=>{giornoA=piu(giornoA||oggiA(),n*(vistaA==='giorno'?1:7));disegnaA()};
+g('aPrima').onclick=()=>muoviA(-1);g('aDopo').onclick=()=>muoviA(1);g('aOggi').onclick=()=>{giornoA=oggiA();disegnaA()};g('aDitta').onchange=disegnaA;
+g('aGiorno').onchange=()=>{if(g('aGiorno').value&&g('aGiorno').checkValidity())giornoA=g('aGiorno').value;disegnaA()};document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{vistaA=b.dataset.a;disegnaA()});
 let locali=[],giornoR='',modifica='';
 const loc=()=>locali.find(x=>x.ditta===g('rDitta').value)||locali[0],piu=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv')};
 async function ristorante(d){
