@@ -35,6 +35,9 @@ nav button[aria-current]{color:#103e39;border-color:#10564c}nav button:enabled:h
 .cal .mezze{padding:4px;border-bottom:1px solid #d5ded3}.corsia{position:relative;background:#eef1ea}.corsia .aperta{position:absolute;left:0;right:0;background:white}.corsia .riga{position:absolute;left:0;right:0;border-top:1px solid #dfe5dc}.corsia .ora{position:absolute;right:7px;transform:translateY(-50%);font-size:12px;color:#516c68;font-variant-numeric:tabular-nums}.corsia .ora.prima{transform:none}.corsia .adesso{position:absolute;left:0;right:0;border-top:2px solid #982f30}
 .app{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:100%;text-align:left;border:1px solid white;border-left:4px solid #10564c;border-radius:7px;background:#d9f0cc;color:#143633;padding:1px 6px;font-size:12px;line-height:1.35;overflow:hidden;font-weight:400}.app b,.app span{overflow-wrap:anywhere;max-width:100%}.corsia .app{position:absolute}.app.c1{background:#d5e6f5;border-left-color:#1f5f95}.app.c2{background:#ece0f5;border-left-color:#69409a}.app.attende{background:#fdf0cf;border-left-color:#a06c00}.app.passato{opacity:.6}.mezze .app+.app{margin-top:4px}
 dialog{border:1px solid #dfe5dc;border-radius:18px;padding:24px;width:min(440px,92%);color:#143633}dialog::backdrop{background:#0d494366}dialog button{margin:12px 8px 0 0}
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modulo .larga{grid-column:1/-1}.modulo select{display:block;width:100%;margin-top:5px;font-weight:400}.modulo label{margin:8px 0}.modulo input,.modulo select{padding:9px 12px}#aScheda{width:min(560px,94%)}#aScheda .spunte label{font-size:13.5px}#aErrore{color:#982f30;min-height:20px;margin:10px 0 0}#aErrore:empty{display:none}
+#aAvviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;max-width:94%;background:#103e39;color:white;padding:10px 12px 10px 20px;border-radius:14px;font-size:14px;box-shadow:0 6px 24px #0004;display:flex;gap:14px;align-items:center}#aAvviso:empty{display:none}#aAvviso button{padding:6px 12px;font-size:13px}
+.conti{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 0;font-size:14px}.conti b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.conti div{min-width:120px}.app .euro{font-weight:600}.corsia.nuova{cursor:copy}.app.mossa{opacity:.75;z-index:4;box-shadow:0 4px 14px #0005;cursor:grabbing}
 #fascia{background:#fdf0cf;color:#6e4a00;text-align:center;padding:9px 14px;font-weight:600;font-size:14px}
 #fumetto{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:92%;background:#103e39;color:white;padding:12px 20px;border-radius:14px;font-size:14px;box-shadow:0 6px 24px #0004}#fumetto:empty{display:none}
 @media(max-width:720px){.grid{grid-template-columns:1fr}section,.hero{padding:18px}main{margin:20px auto}.numeri4{grid-template-columns:1fr 1fr}
@@ -76,8 +79,8 @@ dialog{border:1px solid #dfe5dc;border-radius:18px;padding:24px;width:min(440px,
 <div id="scelte" class="row" hidden><b id="quanteScelte" role="status"></b><button id="archiviaScelte">Archivia</button><button id="cancellaScelte" class="off">Cancella</button><button id="nessunaScelta">Deseleziona</button></div>
 <p id="avviso" role="status">Leggo le chiamate…</p><div id="elenco"></div></section></div>
 <div class="vista" id="v-agenda" hidden><section><div class="bar"><h2>Agenda</h2><select id="aDitta" aria-label="Azienda dell’agenda"></select></div>
-<div class="row calbarra"><button id="aPrima" aria-label="Indietro">←</button><button id="aOggi">Oggi</button><button id="aDopo" aria-label="Avanti">→</button><input id="aGiorno" type="date" aria-label="Vai al giorno"><button data-a="settimana">Settimana</button><button data-a="giorno">Giorno</button><button data-a="elenco">Elenco</button></div>
-<p>Appuntamenti presi al telefono. Quelli da confermare, in giallo, tengono già il posto: richiama il cliente e premi Confermato.</p><div id="calendario" class="scorri"></div><div id="agenda" hidden></div></section><dialog id="aScheda" aria-label="Appuntamento"></dialog></div>
+<div class="row calbarra"><button id="aPrima" aria-label="Indietro">←</button><button id="aOggi">Oggi</button><button id="aDopo" aria-label="Avanti">→</button><input id="aGiorno" type="date" aria-label="Vai al giorno"><button data-a="settimana">Settimana</button><button data-a="giorno">Giorno</button><button data-a="elenco">Elenco</button><button id="aNuovo" class="dark" hidden>Nuovo appuntamento</button></div>
+<p>Appuntamenti presi al telefono. Quelli da confermare, in giallo, tengono già il posto: richiama il cliente e confermali.<span id="aAiuto" hidden> Clicca un’ora vuota per aggiungerne uno, o trascinalo con il mouse per spostarlo. Il cliente non riceve avvisi.</span></p><div id="calendario" class="scorri"></div><div id="agenda" hidden></div><div id="aConti" class="conti" hidden></div></section><div id="aAvviso" role="status"></div><dialog id="aScheda" aria-label="Appuntamento"></dialog></div>
 <div class="vista" id="v-ristorante" hidden>
 <section><div class="bar"><h2 id="rNome">Ristorante</h2><select id="rDitta" aria-label="Ristorante" hidden></select></div>
 <div class="row rgiorno"><button id="rPrima" aria-label="Giorno prima">←</button><input id="rGiorno" type="date" aria-label="Giorno"><button id="rDopo" aria-label="Giorno dopo">→</button><button id="rOggi">Oggi</button><b id="rDetto"></b></div>
@@ -152,9 +155,11 @@ const GIORNATE=[
  [['09:00',45,'Marco','Gianna Poli','taglio donna',34],['10:30',60,'Giulia','Marta Rinaldi','acconciatura',35],['11:00',30,'Marco','Pietro Alba','taglio uomo',36],['15:30',120,'Giulia','Nora Vitali','permanente',37,1],['16:30',45,'Marco','Aldo Ferro','taglio uomo, barba',38],['17:30',30,'Marco','Luigi Testi','taglio uomo',39]],
  [['10:00',30,'Marco','Enzo Riva','taglio uomo',40],['10:00',75,'Giulia','Ada Colombo','taglio donna, piega',41],['14:00',90,'Giulia','Lucia Pace','colore',42],['17:00',30,'Marco','Dario Neri','taglio uomo',43]],
  [['09:00',30,'Giulia','Ines Valli','piega',44],['09:00',30,'Marco','Mauro Greco','taglio uomo',45],['09:45',45,'Giulia','Carla Meli','taglio donna',46],['10:00',30,'Marco','Leo Galli','taglio bambino',47],['11:00',60,'Giulia','Vera Fontana','acconciatura',48],['14:30',30,'Marco','Nino Conte','taglio uomo',49],['15:00',30,'Giulia','Emma Rossi','piega',50],['16:00',45,'Marco','Sandro Pini','taglio uomo, barba',51]]];
+const LISTINO=[['taglio donna',45,28],['taglio uomo',30,18],['taglio bambino',30,14],['piega',30,18],['frangia',15,8],['colore',90,45,1],['mèche',120,70,1],['permanente',120,60,1],['stiratura',120,90,1],['trattamento',30,20],['acconciatura',60,50,1],['barba',15,10]].map(([nome,minuti,prezzo,da])=>({nome,minuti,prezzo,da:!!da}));
+const serviziDi=m=>m.split(', ').filter(x=>LISTINO.some(s=>s.nome===x)),notaDi=m=>m.split(', ').filter(x=>!LISTINO.some(s=>s.nome===x)).join(', '),costo=m=>LISTINO.filter(s=>serviziDi(m).includes(s.nome)).reduce((n,s)=>n+s.prezzo,0);
 const APERTI=Array.from({length:36},(_,i)=>i-14).filter(salone),primoAperto=APERTI.findIndex(n=>n>0);
 const AGENDA=[
- ...APERTI.flatMap((n,i)=>GIORNATE[(i-primoAperto+50)%5].map(([h,minuti,chi,nome,m,tel,attende])=>posto('parrucchiere',n,h,nome,m+' · con '+chi,'333 ••• ••'+tel,attende&&n>=0?'da confermare':'confermato',{minuti,chi}))),
+ ...APERTI.flatMap((n,i)=>GIORNATE[(i-primoAperto+50)%5].map(([h,minuti,chi,nome,m,tel,attende])=>posto('parrucchiere',n,h,nome,m+' · con '+chi,'333 ••• ••'+tel,attende&&n>=0?'da confermare':'confermato',{minuti,chi,id:'s'+n+h+chi,nome,servizi:serviziDi(m),note:notaDi(m),prezzo:costo(m),pagato:n<0?m.length%2?'carta':'contanti':'',fonte:'telefono',versione:''}))),
  posto('officina',g1,'08:00','Paolo Verdi','tagliando','333 ••• ••01','da confermare',{mezza:true}),
  posto('officina',g1,'14:00','Remo Fossi','cambio gomme','347 ••• ••52','confermato',{mezza:true}),
  posto('officina',g2,'08:00','Lidia Serra','revisione','320 ••• ••53','confermato',{mezza:true}),
@@ -163,6 +168,8 @@ const AGENDA=[
   .map(([n,h,nome,m,tel])=>posto('studio',n,h,nome,m,'3•• ••• ••'+String(tel).padStart(2,'0'),'confermato'))];
 const AGENDE=Object.fromEntries([['officina',30,()=>['08:00-13:00','14:00-18:00']],['studio',20,()=>['09:00-12:30','16:00-19:00']],['parrucchiere',30,d=>[d.getDay()===6?'09:00-18:00':'09:00-19:00']]].map(([s,minuti,ore])=>[s,{minuti,
  aperto:Object.fromEntries(Array.from({length:98},(_,i)=>i-31).map(n=>[iso(data(n)),(s==='parrucchiere'?salone(n):data(n).getDay()%6&&!festa(data(n)))?ore(data(n)):[]]))}]));
+const INCASSI={};for(const x of AGENDA)if(x.pagato){const d=INCASSI[x.quando.slice(0,10)]??={contanti:0,carta:0};d[x.pagato]+=x.prezzo}
+AGENDE.parrucchiere.salone={passo:15,chi:{Giulia:[],Marco:[]},servizi:LISTINO,incassi:INCASSI};
 const punto=(posto,tipo,slug,n,h,prima,dettoDa,risposta,esito='')=>({id:'r'+posto,posto,tipo,ditta:NOMI[slug],quando:data(-n).toLocaleDateString('it',{day:'2-digit',month:'2-digit'})+' '+h,prima,detto:dettoDa,risposta,esito});
 const REVISIONE={quanti:2,
  aperti:[punto(0,'Non ha saputo rispondere','negozio',1,'17:20','Mi dica pure.','Fate anche il montaggio la domenica?','Questo non lo so. Vuole che la faccia richiamare?'),
@@ -314,7 +321,7 @@ async function chiamate(op='chiamate',d={}){
  archivio=r.chiamate;riepilogo();tabella();
  rivedi(r.revisione);
  presi=r.agenda;agende=r.agende;disegnaA();
- g('bloccati').replaceChildren(...(r.bloccati.length?r.bloccati.map(n=>{const a=document.createElement('article');a.append(n+' ',bottone('Sblocca',()=>segna(n,false)));return a}):[vuoto('Nessun numero bloccato.')]));return true}
+ g('bloccati').replaceChildren(...(r.bloccati.length?r.bloccati.map(n=>{const a=document.createElement('article');a.append(n+' ',bottone('Sblocca',()=>segna(n,false)));return a}):[vuoto('Nessun numero bloccato.')]));return r}
  catch(e){if(e===FERMO)return false;g('avviso').className='pill off';g('avviso').textContent=op==='chiamate'?'Chiamate non lette. Riprova.':'Modifica non riuscita. Riprova.'}
  finally{g('rileggi').disabled=false}
 }
@@ -332,24 +339,71 @@ g('nuovoNumero').onsubmit=async e=>{e.preventDefault();
 let presi=[],agende={},giornoA=iso(data(APERTI.find(n=>n>=0))),vistaA=innerWidth<720?'giorno':'settimana';
 const nomeDitta=s=>[...g('ditta').options].find(o=>o.value===s)?.text||s,oggiA=()=>new Date().toLocaleDateString('sv'),minutiDi=h=>+h.slice(0,2)*60+ +h.slice(3,5),oraDi=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const lunedi=d=>piu(d,-((new Date(d+'T12:00').getDay()+6)%7));
-function azioniA(x,dopo=()=>{}){if(x.quando.slice(0,10)<oggiA())return [];
+const casaA=s=>agende[s]?.salone,euro=n=>n.toLocaleString('it',{style:'currency',currency:'EUR'});
+const daListino=(s,nomi)=>{const v=casaA(s).servizi.filter(y=>nomi.includes(y.nome));return {prezzo:v.reduce((n,y)=>n+y.prezzo,0),minuti:v.reduce((n,y)=>n+y.minuti,0),da:v.some(y=>y.da)}};
+const prezzoA=x=>x.prezzo??daListino(x.ditta,x.servizi).prezzo;
+let spegniA,trascina=null;
+function avvisaA(testo,annulla){clearTimeout(spegniA);const b=annulla&&bottone('Annulla',()=>{g('aAvviso').replaceChildren();annulla()});g('aAvviso').replaceChildren(el('span','',testo),...(b?[b]:[]));spegniA=setTimeout(()=>g('aAvviso').replaceChildren(),10000)}
+async function mandaA(d,errore){  // vero se è fatto; chiede conferma se il posto è occupato o il salone è chiuso
+ const r=await chiamate('appuntamento',d);if(!r)return false;const e=r.esito;
+ if(e.forza&&confirm(e.motivo+' Salvare lo stesso?'))return mandaA({...d,forza:true},errore);
+ if(e.motivo&&!e.forza)errore(e.motivo);return !e.motivo&&(e.id||true)}
+async function spostaA(x,quando,chi=x.chi){
+ if(quando===x.quando&&chi===x.chi){disegnaA();return}
+ if(await mandaA({op:'sposta',ditta:x.ditta,id:x.id,versione:x.versione,quando,chi},avvisaA)){const ora=presi.find(y=>y.id===x.id);
+ avvisaA(x.nome+' spostato a '+ora.detto+'.',()=>spostaA(ora,x.quando,x.chi))}else disegnaA()}
+async function togliA(x,errore=avvisaA){if(!confirm('Cancellare l’appuntamento di '+x.nome+', '+x.detto+'? Chi ha prenotato non viene avvisato: va chiamato.'))return false;
+ const ok=await mandaA({op:'disdici',ditta:x.ditta,id:x.id,versione:x.versione},errore);if(ok)avvisaA('Appuntamento di '+x.nome+' cancellato.',()=>mandaA({op:'ripristina',ditta:x.ditta,id:x.id},avvisaA));return ok}
+function moduloA(x){  // x senza id: appuntamento nuovo
+ const d=g('aScheda'),casa=casaA(x.ditta),f=el('form','modulo'),campi={},nuovo=!x.id;f.autocomplete='off';
+ const campo=(nome,testo,e,larga)=>{const l=el('label',larga?'larga':'',testo);l.append(e);campi[nome]=e;f.append(l);return e},testo=(tipo,v,x={})=>Object.assign(el('input'),{type:tipo,value:v??''},x),scelta=(v,voci)=>{const s=el('select');s.append(...voci.map(([a,b])=>new Option(b,a)));s.value=v;return s};
+ campo('nome','Nome',testo('text',x.nome,{maxLength:60,required:true}));campo('numero','Telefono (facoltativo)',testo('tel',x.numero,{pattern:'[+]?[0-9 ./\\-]{6,25}'}));
+ campo('giorno','Giorno',testo('date',x.quando.slice(0,10),{required:true}));campo('ora','Ora',testo('time',x.quando.slice(11),{required:true,step:300}));
+ const q=el('fieldset','larga'),sp=el('div','spunte');q.append(el('legend','','Servizi'),sp);for(const s of casa.servizi){const l=el('label'),c=testo('checkbox',s.nome,{checked:x.servizi.includes(s.nome)});l.append(c,s.nome);sp.append(l)}f.append(q);
+ const scelti=()=>[...sp.querySelectorAll('input:checked')].map(c=>c.value),pronto=daListino(x.ditta,x.servizi);
+ campo('chi','Operatore',scelta(x.chi,Object.keys(casa.chi).map(c=>[c,c])));campo('minuti','Durata in minuti',testo('number',x.minuti||'',{min:5,max:600,required:true}));
+ campo('prezzo','Prezzo in euro',testo('number',nuovo?'':prezzoA(x),{min:0,max:9999,step:.01}));campo('pagato','Pagamento',scelta(x.pagato||'',[['','Da pagare'],['contanti','Pagato in contanti'],['carta','Pagato con carta']]));
+ const nota=el('small','larga');f.append(nota);campo('note','Note (facoltative)',testo('text',x.note,{maxLength:300}),true);
+ let minutiMano=!nuovo&&x.minuti!==pronto.minuti,prezzoMano=!nuovo&&x.prezzo!=null&&x.prezzo!==pronto.prezzo;campi.minuti.oninput=()=>minutiMano=true;campi.prezzo.oninput=()=>{prezzoMano=campi.prezzo.value!=='';spiega()};
+ const spiega=()=>{const v=daListino(x.ditta,scelti());nota.textContent=scelti().length?'Da listino: '+(v.da?'da ':'')+euro(v.prezzo)+', '+v.minuti+' minuti.':''};
+ sp.onchange=()=>{const v=daListino(x.ditta,scelti());if(!minutiMano)campi.minuti.value=v.minuti||'';if(!prezzoMano)campi.prezzo.value=scelti().length?v.prezzo:'';spiega()};spiega();
+ const errore=el('p','larga'),giu=el('div','larga row'),salva=el('button','dark',nuovo?'Aggiungi':'Salva');errore.id='aErrore';errore.setAttribute('role','alert');giu.append(salva);
+ const manda=async conferma=>{if(!scelti().length){errore.textContent='Scegli almeno un servizio.';return}
+ if(campi.pagato.value&&campi.prezzo.value===''){errore.textContent='Scrivi quanto ha pagato.';return}
+ errore.textContent='';for(const b of giu.children)b.disabled=true;const quando=campi.giorno.value+'T'+campi.ora.value.slice(0,5);
+ const ok=await mandaA({op:'salva',ditta:x.ditta,id:x.id||'',versione:x.versione||'',quando,nome:campi.nome.value.trim(),numero:campi.numero.value.trim(),servizi:scelti(),chi:campi.chi.value,minuti:+campi.minuti.value,prezzo:campi.prezzo.value===''?null:+campi.prezzo.value,pagato:campi.pagato.value,note:campi.note.value.trim(),conferma},m=>{const v=presi.find(y=>y.id===x.id);if(v&&v.versione!==x.versione){d.close();moduloA(v);g('aErrore').textContent=m}else errore.textContent=m});
+ for(const b of giu.children)b.disabled=false;if(ok){d.close();giornoA=quando.slice(0,10);disegnaA();avvisaA(nuovo?'Appuntamento aggiunto.':'Appuntamento salvato.')}else if(d.contains(errore)&&!errore.textContent)errore.textContent='Non salvato.'};
+ f.onsubmit=e=>{e.preventDefault();manda(false)};
+ if(x.stato==='da confermare'){const b=bottone('Salva e conferma',()=>{if(f.reportValidity())manda(true)});b.type='button';giu.append(b)}
+ if(!nuovo){const b=bottone('Cancella',async()=>{errore.textContent='';if(await togliA(x,m=>errore.textContent=m))d.close()});b.type='button';b.className='off';giu.append(b)}
+ const via=bottone('Chiudi',()=>d.close());via.type='button';giu.append(via);f.append(errore,giu);
+ d.replaceChildren(el('h2','',nuovo?'Nuovo appuntamento':x.nome),...statoA(x),f);d.showModal();campi.nome.focus()}
+const nuovoA=(quando)=>{const s=g('aDitta').value;moduloA({ditta:s,quando,nome:'',numero:'',servizi:[],chi:Object.keys(casaA(s).chi)[0],note:''})};
+g('aNuovo').onclick=()=>{const d=new Date(),m=Math.ceil((d.getHours()*60+d.getMinutes())/15)*15,f=agende[g('aDitta').value].aperto[giornoA]||[],ora=giornoA===oggiA()&&m<1440?oraDi(m):f.length?f[0].slice(0,5):'09:00';nuovoA(giornoA+'T'+ora)};
+function contiA(giorni){  // un promemoria: previsto e incassato dei giorni che si vedono
+ const s=g('aDitta').value,casa=casaA(s);g('aConti').hidden=!casa;if(!casa)return;
+ const mie=presi.filter(x=>x.ditta===s&&giorni.includes(x.quando.slice(0,10))),somma=v=>v.reduce((n,x)=>({contanti:n.contanti+x.contanti,carta:n.carta+x.carta}),{contanti:0,carta:0}),preso=somma(giorni.map(d=>casa.incassi[d]).filter(Boolean)),da=mie.filter(x=>!x.pagato).reduce((n,x)=>n+prezzoA(x),0),mese=giorni[0].slice(0,7),delMese=somma(Object.entries(casa.incassi).filter(([d])=>d.startsWith(mese)).map(x=>x[1])),incasso=preso.contanti+preso.carta;
+ const voce=(t,v,sotto)=>{const e=el('div','',t);e.append(el('b','',euro(v)));if(sotto)e.append(el('small','',sotto));return e};
+ g('aConti').replaceChildren(voce(giorni.length>1?'Previsto nella settimana':'Previsto nel giorno',incasso+da),voce('Incassato',incasso,'contanti '+euro(preso.contanti)+', carta '+euro(preso.carta)),voce('Da incassare',da),voce('Incassato a '+new Date(mese+'-15T12:00').toLocaleDateString('it',{month:'long'}),delMese.contanti+delMese.carta),el('small','','È un promemoria: non sostituisce scontrini e fatture.'))}
+function azioniA(x,dopo=()=>{}){if(casaA(x.ditta))return [bottone('Modifica',()=>moduloA(x)),bottone('Cancella',()=>togliA(x))];if(x.quando.slice(0,10)<oggiA())return [];
  return [...(x.stato==='da confermare'?[bottone('Confermato',()=>{dopo();chiamate('conferma',{ditta:x.ditta,posto:x.posto})})]:[]),
  bottone('Libera il posto',()=>{if(confirm('Togliere l’appuntamento di '+x.detto+'? Chi ha prenotato non viene avvisato: va chiamato.')){dopo();chiamate('libera',{ditta:x.ditta,posto:x.posto})}})]}
 function statoA(x){return x.stato?[el('span','pill'+(x.stato==='confermato'?' ok':' fare'),x.stato==='confermato'?'Confermato':'Da confermare')]:[]}
-function apriA(x){const d=g('aScheda'),l=el('dl','scheda');
+function apriA(x){if(casaA(x.ditta)&&x.servizi){moduloA(x);return}const d=g('aScheda'),l=el('dl','scheda');
  for(const [t,v] of [['Quando',x.detto],['Durata',x.mezza?'':(x.minuti||agende[x.ditta]?.minuti||30)+' minuti'],['Nome',x.paziente],['Data di nascita',x.nascita],['Per',x.motivo],['Telefono',x.numero&&telefona(x.numero)]])if(v){const r=el('div'),dd=el('dd');dd.append(v);r.append(el('dt','',t),dd);l.append(r)}
  d.replaceChildren(el('h2','',nomeDitta(x.ditta)),...statoA(x),l,...azioniA(x,()=>d.close()),bottone('Chiudi',()=>d.close()));d.showModal();d.lastChild.focus()}
 function bloccoA(x,tutti){const b=el('button','app'+(x.stato==='da confermare'?' attende':x.chi&&tutti.indexOf(x.chi)>0?' c'+Math.min(2,tutti.indexOf(x.chi)):'')+(x.quando.slice(0,10)<oggiA()?' passato':''));
- b.append(el('b','',(x.mezza?'':x.quando.slice(11)+' ')+(x.paziente||'Senza nome')),el('span','',x.motivo||''));b.title=[x.detto,x.paziente,x.motivo].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.title+(x.stato==='da confermare'?', da confermare':''));b.onclick=()=>apriA(x);return b}
+ b.append(el('b','',(x.mezza?'':x.quando.slice(11)+' ')+(x.paziente||'Senza nome')),el('span','',x.motivo||''));if(x.servizi&&casaA(x.ditta))b.append(el('span','euro',euro(prezzoA(x))+(x.pagato?' pagato':'')));b.title=[x.detto,x.paziente,x.motivo].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.title+(x.stato==='da confermare'?', da confermare':''));b.onclick=()=>apriA(x);return b}
 function corsieA(v){let gruppo=[],fine=0;const chiudi=()=>{const n=Math.max(...gruppo.map(x=>x.posto))+1;gruppo.forEach(x=>x.di=n);gruppo=[]};
  for(const x of v.sort((a,b)=>a.da-b.da)){if(gruppo.length&&x.da>=fine)chiudi();if(!gruppo.length)fine=0;let n=0;while(gruppo.some(y=>y.posto===n&&y.a>x.da))n++;x.posto=n;gruppo.push(x);fine=Math.max(fine,x.a)}
  if(gruppo.length)chiudi();return v}
 function disegnaA(){
+ if(trascina)return;
  const s=g('aDitta'),slug=[...new Set([...Object.keys(agende),...presi.map(x=>x.ditta)])].sort((a,b)=>nomeDitta(a).localeCompare(nomeDitta(b))),oggi=oggiA();
  if(slug.join()!==[...s.options].map(o=>o.value).join()){const prima=s.value;s.replaceChildren(...slug.map(x=>new Option(nomeDitta(x),x)));s.value=slug.includes(prima)?prima:presi.find(x=>x.quando.slice(0,10)>=oggi)?.ditta||slug[0]||''}
  giornoA=giornoA||oggi;g('aGiorno').value=giornoA;document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===vistaA));
- const lista=vistaA==='elenco',mia=presi.filter(x=>x.ditta===s.value);g('agenda').hidden=!lista;g('calendario').hidden=lista;for(const id of ['aPrima','aOggi','aDopo','aGiorno'])g(id).disabled=lista;
- if(lista){const v=mia.filter(x=>x.quando.slice(0,10)>=oggi);
+ g('aNuovo').hidden=g('aAiuto').hidden=!casaA(s.value);const lista=vistaA==='elenco',mia=presi.filter(x=>x.ditta===s.value);g('agenda').hidden=!lista;g('calendario').hidden=lista;for(const id of ['aPrima','aOggi','aDopo','aGiorno'])g(id).disabled=lista;
+ if(lista){g('aConti').hidden=true;const v=mia.filter(x=>x.quando.slice(0,10)>=oggi);
  g('agenda').replaceChildren(...(v.length?v.map(x=>{const a=el('article');a.append(...statoA(x),[x.detto,x.paziente,x.nascita,x.motivo,x.numero].filter(Boolean).join(' · ')+' ',...azioniA(x));return a}):[vuoto('Nessun appuntamento da oggi in poi.')]));return}
  const conf=agende[s.value]||{minuti:30,aperto:{}},primo=vistaA==='giorno'?giornoA:lunedi(giornoA),giorni=Array.from({length:vistaA==='giorno'?1:7},(_,i)=>piu(primo,i)),persone=[...new Set(mia.map(x=>x.chi).filter(Boolean))].sort();
  const fasce=d=>(conf.aperto[d]||[]).map(f=>f.split('-').map(minutiDi)),del=d=>mia.filter(x=>x.quando.startsWith(d)),durata=x=>x.minuti||conf.minuti;
@@ -362,10 +416,18 @@ function disegnaA(){
  const su=(e,m)=>{e.style.top=(m-da)*px+'px';return e},ore=el('div','corsia oreg');ore.style.height=alto+'px';for(let m=da;m<a;m+=60)ore.append(su(el('span','ora'+(m===da?' prima':''),oraDi(m)),m));c.append(ore);
  for(const d of giorni){const k=el('div','corsia');k.style.height=alto+'px';
  for(const [i,f] of fasce(d)){const z=su(el('i','aperta'),i);z.style.height=(f-i)*px+'px';k.append(z)}for(let m=da+60;m<a;m+=60)k.append(su(el('i','riga'),m));
- for(const v of corsieA(orari(del(d).filter(x=>!x.mezza)))){const b=su(bloccoA(v.x,persone),v.da);b.style.height=Math.max(20,(v.a-v.da)*px)+'px';b.style.left=v.posto/v.di*100+'%';b.style.width=100/v.di+'%';k.append(b)}
+ for(const v of corsieA(orari(del(d).filter(x=>!x.mezza)))){const b=su(bloccoA(v.x,persone),v.da);b.style.height=Math.max(20,(v.a-v.da)*px)+'px';b.style.left=v.posto/v.di*100+'%';b.style.width=100/v.di+'%';k.append(b);if(casaA(s.value))b.onpointerdown=e=>prendiA(e,v.x,b,v.da,px)}
+ if(casaA(s.value)){k.classList.add('nuova');k.dataset.g=d;k.onclick=e=>{if(e.target.closest('.app'))return;const p=casaA(s.value).passo;nuovoA(d+'T'+oraDi(da+Math.floor((e.clientY-k.getBoundingClientRect().top)/px/p)*p))}}
  const ora=new Date(),m=ora.getHours()*60+ora.getMinutes();if(d===oggi&&m>da&&m<a)k.append(su(el('i','adesso'),m));c.append(k)}
- const sx=g('calendario').scrollLeft;g('calendario').replaceChildren(c);g('calendario').scrollLeft=sx
+ const sx=g('calendario').scrollLeft;g('calendario').replaceChildren(c);g('calendario').scrollLeft=sx;contiA(giorni)
 }
+function prendiA(e,x,b,da,px){  // solo con il mouse: con il dito si scorre, e si sposta dalla scheda
+ if(e.pointerType!=='mouse'||e.button)return;const x0=e.clientX,y0=e.clientY,passo=casaA(x.ditta).passo,y=e=>Math.round((e.clientY-y0)/px/passo)*passo;let mosso=false;
+ const muovi=e=>{if(!mosso&&Math.hypot(e.clientX-x0,e.clientY-y0)<6)return;mosso=true;trascina=x;b.classList.add('mossa');b.style.transform='translate('+(e.clientX-x0)+'px,'+y(e)*px+'px)';b.firstChild.textContent=oraDi(Math.max(0,Math.min(1435,da+y(e))))+' '+x.nome};
+ const smetti=()=>{document.removeEventListener('pointermove',muovi);document.removeEventListener('pointerup',lascia);document.removeEventListener('pointercancel',annulla);document.removeEventListener('keydown',tasto);trascina=null},annulla=()=>{smetti();disegnaA()},tasto=e=>{if(e.key==='Escape')annulla()};
+ const lascia=e=>{smetti();if(!mosso)return;const ferma=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',ferma,true);setTimeout(()=>removeEventListener('click',ferma,true),50);
+ const k=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList?.contains('corsia')&&n.dataset.g);if(!k){disegnaA();return}spostaA(x,k.dataset.g+'T'+oraDi(Math.max(0,Math.min(1435,da+y(e)))))};
+ document.addEventListener('pointermove',muovi);document.addEventListener('pointerup',lascia);document.addEventListener('pointercancel',annulla);document.addEventListener('keydown',tasto)}
 const muoviA=n=>{giornoA=piu(giornoA||oggiA(),n*(vistaA==='giorno'?1:7));disegnaA()};
 g('aPrima').onclick=()=>muoviA(-1);g('aDopo').onclick=()=>muoviA(1);g('aOggi').onclick=()=>{giornoA=oggiA();disegnaA()};g('aDitta').onchange=disegnaA;
 g('aGiorno').onchange=()=>{if(g('aGiorno').value&&g('aGiorno').checkValidity())giornoA=g('aGiorno').value;disegnaA()};document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{vistaA=b.dataset.a;disegnaA()});
